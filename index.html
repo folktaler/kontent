@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kontent home in 3D</title>
 <meta name="description" content="A home made from two shipping containers, in 3D. Turn it around, lift the roof and watch it change.">
-<meta property="og:title" content="Kontent home in 3D"><meta property="og:description" content="A home made from two shipping containers, in 3D. Turn it around, lift the roof and watch it change."><meta property="og:type" content="website"><meta property="og:url" content="https://folktaler.github.io/kontent/"><meta property="og:image" content="https://folktaler.github.io/kontent/preview.jpg"><meta name="theme-color" content="#b9d6df">
+<meta property="og:title" content="Kontent home in 3D"><meta property="og:description" content="A home made from two shipping containers, in 3D. Turn it around, lift the roof and watch it change."><meta property="og:type" content="website"><meta property="og:url" content="https://kontent.cc/"><meta property="og:image" content="https://kontent.cc/preview.jpg"><meta name="theme-color" content="#b9d6df">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
 @font-face{font-family:Archivo;src:url(lib/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
@@ -11,7 +11,7 @@
 #stage{position:relative;height:min(84svh,900px);min-height:520px;background:linear-gradient(#b9d6df,#eef3ee 75%);overflow:hidden;color:var(--ink)}
 canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
 .top{position:absolute;inset:0 0 auto;padding:18px max(16px,calc(50vw - 620px));pointer-events:none}
-h1{margin:0;font-size:clamp(30px,5vw,48px);line-height:1.02;font-weight:750;font-stretch:88%;letter-spacing:-.01em}#stage.in h1,#stage.in .top p{width:fit-content;background:#fffffff0;padding:4px 10px;border-radius:8px}[hidden]{display:none!important}
+h1{margin:0;font-size:clamp(30px,5vw,48px);line-height:1.02;font-weight:750;font-stretch:88%;letter-spacing:-.01em}#stage.in h1,#stage.in .top p{width:fit-content;background:#fffffff0;padding:4px 10px;border-radius:8px}[hidden]{display:none!important}#stage.flat .bar{display:none}#stage.flat{background:url(preview.jpg) center/cover}#stage.flat .top{display:none}#stage.flat #msg{inset:auto 16px 20px;background:#fffffff0;border-radius:8px;padding:8px}
 .top p{margin:6px 0 0;max-width:42ch}
 .bar{position:absolute;inset:auto 0 0;padding:12px max(12px,calc(50vw - 620px)) 14px;display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;pointer-events:none}
 .seg{display:flex;background:var(--paper);border-radius:12px;padding:3px;pointer-events:auto;box-shadow:0 2px 14px #14231d2e}
@@ -33,14 +33,16 @@ dl{margin:0;display:grid;gap:14px}dt{font-weight:700}dd{margin:2px 0 0;font-size
 <script src="lib/three.min.js"></script>
 <script src="lib/OrbitControls.js"></script>
 <script src="house.js"></script>
-<script>{
+<script>(() => {
 const $ = i => document.getElementById(i);
 // Each edit the owner asks for: what they said, and what changed. The home itself is kontent-home.json; dogtrot.json stays as its maker drew it.
 const EDITS = [];
 const PORCH = [[-.55, 2.15, 9.4], [.1, 1.75, 0]];
 const S = { ver: 'now', view: 'out' };
 THREE.ColorManagement.legacyMode = false;
-const stage = $('stage'), R = new THREE.WebGLRenderer({ canvas: $('c'), antialias: true, alpha: true });
+const stage = $('stage'); let R;
+try { R = new THREE.WebGLRenderer({ canvas: $('c'), antialias: true, alpha: true }); }
+catch { stage.classList.add('flat'); $('msg').textContent = 'This browser can’t show 3D. Please open the page in another browser or on another device.'; return; }
 R.outputEncoding = THREE.sRGBEncoding; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.12;
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(42, 1, .1, 200), orb = new THREE.OrbitControls(cam, $('c'));
 Object.assign(orb, { enableDamping: true, maxPolarAngle: Math.PI / 2 - .02, minDistance: 1.5, maxDistance: 45 });
@@ -75,4 +77,4 @@ const p = new THREE.Vector3(); let lastA = 0;
 function tick() { orb.update(); R.render(scene, cam); if (S.view === 'top') for (const t of tags) { p.copy(t.v).project(cam); t.e.style.transform = `translate(${(p.x + 1) / 2 * stage.clientWidth}px,${(1 - p.y) / 2 * stage.clientHeight}px) translate(-50%,-50%)`; } requestAnimationFrame(tick); }
 new ResizeObserver(() => { size(); if (Math.abs(cam.aspect - lastA) > .1) { lastA = cam.aspect; look(); } }).observe(stage);
 draw(); size(); lastA = cam.aspect; look(); load().catch(() => { $('msg').hidden = false; $('msg').textContent = 'The home could not load. Please open the page again.'; }); tick();
-}</script></body></html>
+})()</script></body></html>

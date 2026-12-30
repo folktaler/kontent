@@ -1,6 +1,6 @@
 # Kontent
 
-A home made from two 40 ft shipping containers, in 3D, on one page: https://folktaler.github.io/kontent/
+A home made from two 40 ft shipping containers, in 3D, on one page: https://kontent.cc
 
 The home starts from **The Dogtrot** by Brandon Hoult, one of the designs in [bhoult/container](https://github.com/bhoult/container), and changes from there.
 
