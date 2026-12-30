@@ -9,3 +9,4 @@ Pera starts from The Dogtrot by Brandon Hoult (`data/dogtrot.json`, unchanged). 
 - The O of the logo is the real bathroom window. It was 70 by 60 cm; it is now 56 by 56 cm, with yellow glass, and stands closer to the corner of the bathroom.
 - The breezeway floor is smooth and red, like the red oxide floors of Kerala, in place of boards.
 - Solar panels on both sides of the roof, 16 on each.
+- That window opens: the green frame and the glass swing out together, hung from the top, so it can stay open in the rain.

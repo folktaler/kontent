@@ -24,7 +24,7 @@
   {"c":"B","side":"west","type":"slider","span":[3.4,5.4],"head":2.25,"panes":2},
   {"c":"B","side":"west","type":"door","span":[-3.7,-2.8],"head":2.15,"style":"glass"},
   {"c":"B","side":"east","type":"window","span":[3.4,5.0],"sill":0.95,"head":2.1,"panes":2},
-  {"c":"B","side":"east","type":"window","span":[0.82,1.38],"sill":1.54,"head":2.1,"style":"logo"},
+  {"c":"B","side":"east","type":"window","span":[0.82,1.38],"sill":1.54,"head":2.1,"style":"logo","opens":"out","hinge":"top"},
   {"c":"B","side":"east","type":"window","span":[-3.8,-2.5],"sill":0.95,"head":2.1,"panes":2} ],
  "partitions": [
   {"c":"A","from":[-4.238,-3.95],"to":[-1.8,-3.95],"openings":[{"type":"pocket","span":[-2.72,-1.97],"hinge":"a"}]},
