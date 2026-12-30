@@ -201,16 +201,17 @@ function build(D, paint_) {
       else { slab('glass', f, a + .13, b - .13, s + .13, h - .13, .06, .07); for (const e of [[a + t, a + .13, s, h - t], [b - .13, b - t, s, h - t], [a + t, b - t, s + .02, s + .13], [a + t, b - t, h - .15, h - t]]) slab(F, f, ...e, .04, .085); }
       slab('metal:#c9b88f', f, b - .12, b - .09, s + .95, s + 1.1, .005, .04); return;
     }
-    if (st === 'slide') { // glass leaves on rails outside the wall: open, they stand one over the other beside the opening (`stack`: at its low or its high end). Drawn shut; south walls only
-      const id = 'end' + ends.length, z = f.at(0, 0, 0)[2], dir = o.stack === 'low' ? -1 : 1, step = (b - a) / n, over = .035, lo = s + .01, hi = h + .02, e0 = dir < 0 ? a - step - over : a, e1 = dir < 0 ? b : b + step + over, deep = .03 + n * .05;
-      ends.push({ id, at: [(a + b) / 2, (s + h) / 2, z + .1], size: [b - a, h - s] });
-      box(F, [e0, s - .06, z], [e1, s, z + deep]); box(F, [e0, h - .01, z], [e1, h + .08, z + deep]); // the lower and the upper rail
-      box(F, [a, s - .02, z - .1], [b, s + .004, z]);
+    if (st === 'slide') { // glass leaves on rails outside the wall: open, they stand one over the other beside the opening (`stack`: at its low or its high end). Drawn shut; south and north walls only
+      const id = 'end' + ends.length, z = f.at(0, 0, 0)[2], out = o.side === 'north' ? -1 : 1, Z = (a, b) => out > 0 ? [z + a, z + b] : [z - b, z - a], bx = (m, x0, x1, y0, y1, d0, d1) => { const [p, q] = Z(d0, d1); box(m, [x0, y0, p], [x1, y1, q]); }, // d: how far outside the wall
+        dir = o.stack === 'low' ? -1 : 1, step = (b - a) / n, over = .035, lo = s + .01, hi = h + .02, e0 = dir < 0 ? a - step - over : a, e1 = dir < 0 ? b : b + step + over, deep = .03 + n * .05;
+      ends.push({ id, at: [(a + b) / 2, (s + h) / 2, z + .1 * out], size: [b - a, h - s] });
+      bx(F, e0, e1, s - .06, s, 0, deep); bx(F, e0, e1, h - .01, h + .08, 0, deep); // the lower and the upper rail
+      bx(F, a, b, s - .02, s + .004, -.1, 0);
       for (let i = 0; i < n; i++) { // leaf 0 is the one beside the stack and moves least
-        const x0 = dir < 0 ? a + i * step - over : b - (i + 1) * step, x1 = x0 + step + over, zi = z + .03 + i * .05, q = .045;
+        const x0 = dir < 0 ? a + i * step - over : b - (i + 1) * step, x1 = x0 + step + over, di = .03 + i * .05, q = .045;
         grp = id + 'leaf' + i; hinges.push({ id: grp, end: id, at: [0, 0, 0], slide: dir * (i + 1) * step });
-        for (const e of [[x0, x0 + q, lo, hi], [x1 - q, x1, lo, hi], [x0, x1, hi - .06, hi], [x0, x1, lo, lo + .08]]) box(F, [e[0], e[2], zi], [e[1], e[3], zi + .036]);
-        box('glass', [x0 + q, lo + .08, zi + .014], [x1 - q, hi - .06, zi + .022]);
+        for (const e of [[x0, x0 + q, lo, hi], [x1 - q, x1, lo, hi], [x0, x1, hi - .06, hi], [x0, x1, lo, lo + .08]]) bx(F, ...e, di, di + .036);
+        bx('glass', x0 + q, x1 - q, lo + .08, hi - .06, di + .014, di + .022);
       }
       grp = 'base'; return;
     }
