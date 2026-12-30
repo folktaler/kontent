@@ -1,6 +1,6 @@
 # Pera പെര, a Kontent home
 
-A home made from two 40 ft shipping containers, in 3D, on one page: https://kontent.cc
+A home made from 2 upcycled 40 ft shipping containers, in 3D, on one page: https://kontent.cc
 
 Pera is home, in spoken Malayalam. The home starts from **The Dogtrot** by Brandon Hoult, one of the designs in [bhoult/container](https://github.com/bhoult/container), and changes from there.
 
