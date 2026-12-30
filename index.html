@@ -8,43 +8,33 @@
 @font-face{font-family:Archivo;src:url(lib/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 @font-face{font-family:"Anek Malayalam";src:url(lib/anek-malayalam.woff2) format("woff2");font-weight:100 800;font-display:swap;unicode-range:U+0D00-0D7F,U+200C-200D,U+25CC}
 :root{color-scheme:light;--g:#1f5e48;--ink:#14231d;--sky:#d5e6ea;--paper:#fff;--sun:#f6bd3a}
-*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--g);color:#fff;font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
-header{background:var(--g);padding:17px max(16px,calc(50vw - 620px))}header svg{display:block;height:24px;width:auto}
-#stage{position:relative;height:min(calc(84svh - 58px),900px);min-height:520px;background:linear-gradient(#b9d6df,#eef3ee 75%);overflow:hidden;color:var(--ink)}
-canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
-.top{position:absolute;inset:0 0 auto;padding:18px max(16px,calc(50vw - 620px));pointer-events:none}
-h1{margin:0;font-size:clamp(30px,5vw,48px);line-height:1.02;font-weight:750;font-stretch:88%;letter-spacing:-.01em}#stage.in h1,#stage.in .top p{width:fit-content;background:#fffffff0;padding:4px 10px;border-radius:8px}[hidden]{display:none!important}#stage.flat .bar{display:none}#stage.flat{background:url(still.jpg) center/cover}#stage.flat #msg{inset:auto 16px 20px;background:#fffffff0;border-radius:8px;padding:8px}
-dt{font-family:Archivo,'Anek Malayalam','Noto Sans Malayalam',sans-serif}h1 [lang=ml]{font-family:'Anek Malayalam','Noto Sans Malayalam','Malayalam MN',sans-serif;font-stretch:100%;font-weight:700;margin-left:.3em;letter-spacing:0}
-.top p{margin:6px 0 0;max-width:42ch}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--g);color:#fff;font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;min-height:100svh}
+header{background:var(--g);padding:14px max(16px,calc(50vw - 620px))}header svg{display:block;height:22px;width:auto}
+#stage{position:relative;flex:1;min-height:440px;background:linear-gradient(#b9d6df,#eef3ee 75%);overflow:hidden;color:var(--ink)}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+.top{position:absolute;inset:0 0 auto;padding:12px max(16px,calc(50vw - 620px));pointer-events:none}
+h1{margin:0;font-size:clamp(28px,4vw,40px);line-height:1.02;font-weight:750;font-stretch:88%;letter-spacing:-.01em}#stage.in h1{width:fit-content;background:#fffffff0;padding:4px 10px;border-radius:8px}[hidden]{display:none!important}#stage.flat .bar{display:none}#stage.flat{background:url(still.jpg) center/cover}#stage.flat #msg{inset:auto 16px 20px;background:#fffffff0;border-radius:8px;padding:8px}
+dt{font-family:Archivo,'Anek Malayalam','Noto Sans Malayalam',sans-serif}h1 [lang=ml]{font-family:'Anek Malayalam','Noto Sans Malayalam','Malayalam MN',sans-serif;font-stretch:100%;font-weight:600;display:block;font-size:.5em;line-height:1.35;letter-spacing:0}
 .bar{position:absolute;inset:auto 0 0;padding:12px max(12px,calc(50vw - 620px)) 14px;display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;pointer-events:none}
 .seg{display:flex;background:var(--paper);border-radius:12px;padding:3px;pointer-events:auto;box-shadow:0 2px 14px #14231d2e}
 .seg button{border:0;background:none;color:var(--ink);font:600 15px/1.15 Archivo,sans-serif;min-height:44px;padding:4px 13px;border-radius:9px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--g);color:#fff}.seg button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 #labels span{position:absolute;left:0;top:0;padding:2px 8px;border-radius:6px;background:#fffffff0;font:600 13px/1.3 Archivo,sans-serif;white-space:nowrap;pointer-events:none}
 #msg{position:absolute;inset:45% 16px auto;text-align:center;font-weight:600}
-main{padding:34px max(16px,calc(50vw - 620px)) 44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:30px 48px}
-h2{margin:0 0 8px;font-size:24px;line-height:1.1;font-weight:700;font-stretch:90%}main p{margin:0 0 10px;max-width:62ch}main a{color:#fff;text-underline-offset:3px}
-dl{margin:0;display:grid;gap:14px}dt{font-weight:700}dd{margin:2px 0 0;font-size:15px}
-footer{padding:0 max(16px,calc(50vw - 620px)) 30px;font-size:13px;line-height:1.45}footer p{margin:0 0 4px}footer a{color:#fff;text-underline-offset:3px}
+footer{padding:9px max(16px,calc(50vw - 620px)) 11px;font-size:12.5px;line-height:1.45;display:flex;flex-wrap:wrap;gap:2px 28px;justify-content:space-between}footer p{margin:0}footer a{color:#fff;text-underline-offset:3px}
 </style></head><body>
 <header><svg viewBox="0 0 6200 800" role="img" aria-label="Kontent"><path d="M0 0L200 0L200 800L0 800ZM499 0L800 0L200 533.3L200 265.7ZM200 534.3L200 266.7L800 800L499 800ZM1800 0L2000 0L2000 800L1800 800ZM2400 0L2600 0L2600 800L2400 800ZM2000 0L2400 485.5L2400 800L2000 314.5ZM2700 0L3500 0L3500 160L2700 160ZM3000 160L3200 160L3200 800L3000 800ZM3600 0L3800 0L3800 800L3600 800ZM3800 0L4400 0L4400 160L3800 160ZM3800 320L4300 320L4300 480L3800 480ZM3800 640L4400 640L4400 800L3800 800ZM4500 0L4700 0L4700 800L4500 800ZM5100 0L5300 0L5300 800L5100 800ZM4700 0L5100 485.5L5100 800L4700 314.5ZM5400 0L6200 0L6200 160L5400 160ZM5700 160L5900 160L5900 800L5700 800Z" fill="#ffffff"/><path d="M900 0L1100 0L1100 800L900 800ZM1500 0L1700 0L1700 800L1500 800ZM1100 0L1500 0L1500 160L1100 160ZM1100 640L1500 640L1500 800L1100 800Z" fill="#ffffff"/><path d="M1100 160L1500 160L1500 640L1100 640Z" fill="#e8952b"/><path d="M1100 160L1500 160L1100 640Z" fill="#f6bd3a"/></svg></header>
 <div id="stage"><canvas id="c" aria-label="3D model of the container home. Drag to turn, pinch or scroll to zoom."></canvas><div id="labels"></div>
-<div class="top"><h1 id="name">Pera<span lang="ml">പെര</span></h1><p id="tag">Two 40 ft containers, one roof, and a breezeway between them.</p></div><div id="msg">Loading the home…</div>
+<div class="top"><h1 id="name">Pera<span lang="ml">പെര</span></h1></div><div id="msg">Loading the home…</div>
 <div class="bar"><div class="seg" id="view" role="group" aria-label="View"></div></div></div>
-<main>
-<section><h2>Changes so far</h2><dl id="edits"><div><dd>None yet. This is The Dogtrot as its maker drew it.</dd></div></dl></section>
-</main>
 <footer><p>This is an idea, not a building plan. A structural engineer has to check it before any steel is cut.</p><p>Kontent, by <a href="https://folktaler.com">folktaler</a>. Based on The Dogtrot by Brandon Hoult. <a href="credits.html">Credits and licence</a></p></footer>
 <script src="lib/three.min.js"></script>
 <script src="lib/OrbitControls.js"></script>
-<script src="house.js?v=565c5fb2"></script>
+<script src="house.js?v=e68fffec"></script>
 <script>(() => {
 const $ = i => document.getElementById(i);
-// Each edit the owner asks for: what they said, and what changed. The home itself is kontent-home.json; dogtrot.json stays as its maker drew it.
-const EDITS = [['The home is called Pera, പെര', 'Home, in spoken Malayalam. The design it started from is The Dogtrot. 30 December 2026.'], ['Our logo on the site and on the home', 'Kontent is painted on the long outer wall, under the windows, in the green of the logo. The walls stay white. 30 December 2026.']];
 // The name of the home: in English, then in Malayalam.
 const NAME = ['Pera', 'പെര'];
-if (EDITS.length) { $('edits').textContent = ''; for (const [said, did] of EDITS) { const d = document.createElement('div'), a = document.createElement('dt'), b = document.createElement('dd'); a.textContent = said; b.textContent = did; d.append(a, b); $('edits').append(d); } }
 const PORCH = [[-.55, 2.15, 9.4], [.1, 1.75, 0]];
 const S = { view: 'out' };
 THREE.ColorManagement.legacyMode = false;
@@ -54,16 +44,18 @@ catch { stage.classList.add('flat'); $('msg').textContent = 'This browser can’
 R.outputEncoding = THREE.sRGBEncoding; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.12;
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(42, 1, .1, 200), orb = new THREE.OrbitControls(cam, $('c'));
 Object.assign(orb, { enableDamping: true, maxPolarAngle: Math.PI / 2 - .02, minDistance: 1.5, maxDistance: 45 });
-scene.add(new THREE.HemisphereLight('#e4f1f7', '#8d8a72', .95)); const sun = new THREE.DirectionalLight('#fff1d8', 2.1); sun.position.set(-14, 17, 16); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 1, far: 60 }); sun.shadow.bias = -.0004; sun.shadow.normalBias = .06; scene.add(sun);
+scene.add(new THREE.HemisphereLight('#e4f1f7', '#8d8a72', .8)); const sun = new THREE.DirectionalLight('#fff1d8', 1.75); sun.position.set(17, 9.5, 17); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 14, bottom: -14, near: 1, far: 60 }); sun.shadow.bias = -.0004; sun.shadow.normalBias = .06; scene.add(sun);
+// soft slanting light on the sides the sun doesn't reach, so the ribs show there too
+for (const [x, y, z, i] of [[-14, 4, -9, .85], [11, 3, -14, .3]]) { const l = new THREE.DirectionalLight('#eaf2f5', i); l.position.set(x, y, z); scene.add(l); }
 const ground = new THREE.Mesh(new THREE.CircleGeometry(17, 72), new THREE.MeshStandardMaterial({ color: '#93a56b', roughness: 1 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
 // in full sun the paint would look lighter than the logo, so it is mixed deeper
-const mats = {}, mat = k => mats[k] ||= (() => { const [t, c] = k.split(':'), M = o => new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: .85, ...o });
-  return t === 'glass' ? M({ color: '#a9c7cf', transparent: true, opacity: .3, roughness: .08, metalness: .2, depthWrite: false }) : t === 'mirror' ? M({ color: '#cfe0e4', roughness: .15, metalness: .5 }) : t === 'slat' ? M({ color: '#dfe9ea', roughness: .35 }) : t === 'leaf' ? M({ color: '#4f7d45' }) : t === 'lamp' ? M({ color: '#fff0c9', emissive: '#ffcf7a', emissiveIntensity: .5 }) : t === 'fire' ? M({ color: '#3a2a20', emissive: '#e07b2e', emissiveIntensity: .45 }) : t === 'solar' ? M({ color: '#1b2c4a', roughness: .25, metalness: .3 }) : t === 'paint' ? M({ color: new THREE.Color(c).multiplyScalar(.6), roughness: .9 }): M({ color: c, roughness: t === 'steel' ? .55 : t === 'metal' ? .45 : .88, metalness: t === 'metal' ? .35 : .05 }); })();
+const mats = {}, mat = k => mats[k] ||= (() => { const [t, c] = k.split(':'), M = o => new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: .85, ...o }), G = c => new THREE.MeshPhongMaterial({ side: THREE.DoubleSide, color: c, specular: '#2b2b2b', shininess: 45 }); // G: a quiet polish
+  return t === 'glass' ? M({ color: '#a9c7cf', transparent: true, opacity: .3, roughness: .08, metalness: .2, depthWrite: false }) : t === 'mirror' ? M({ color: '#cfe0e4', roughness: .15, metalness: .5 }) : t === 'slat' ? M({ color: '#dfe9ea', roughness: .35 }) : t === 'leaf' ? M({ color: '#4f7d45' }) : t === 'lamp' ? M({ color: '#fff0c9', emissive: '#ffcf7a', emissiveIntensity: .5 }) : t === 'fire' ? M({ color: '#3a2a20', emissive: '#e07b2e', emissiveIntensity: .45 }) : t === 'solar' ? G('#1b2c4a') : t === 'lit' ? M({ color: new THREE.Color(c).multiplyScalar(.6), emissive: c, emissiveIntensity: .32, roughness: .2, transparent: true, opacity: .92 }) : t === 'polish' ? G(c) : t === 'paint' ? M({ color: new THREE.Color(c).multiplyScalar(.6), roughness: .9 }): M({ color: c, roughness: t === 'steel' ? .55 : t === 'metal' ? .45 : .88, metalness: t === 'metal' ? .35 : .05 }); })();
 let house = null, tags = [], raw = {};
 async function load() {
   const f = 'kontent-home.json', get = async n => raw[n] ||= await (await fetch('data/' + n, { cache: 'no-cache' })).json(), logo = await get('logo.json'); await get(f);
   const made = buildHouse(raw[f], logo), g = new THREE.Group();
-  for (const p of made.parts) { const b = new THREE.BufferGeometry(); b.setAttribute('position', new THREE.Float32BufferAttribute(p.pos, 3)); b.computeVertexNormals(); const m = new THREE.Mesh(b, mat(p.mat)); m.castShadow = !/^(glass|lamp|paint)/.test(p.mat); m.receiveShadow = true; m.userData.roof = p.group === 'roof'; g.add(m); }
+  for (const p of made.parts) { const b = new THREE.BufferGeometry(); b.setAttribute('position', new THREE.Float32BufferAttribute(p.pos, 3)); b.computeVertexNormals(); const m = new THREE.Mesh(b, mat(p.mat)); m.castShadow = !/^(glass|lamp|paint|lit)/.test(p.mat); m.receiveShadow = true; m.userData.roof = p.group === 'roof'; g.add(m); }
   if (house) { scene.remove(house); house.children.forEach(m => m.geometry.dispose()); } house = g; scene.add(g);
   $('labels').textContent = ''; tags = made.labels.filter(l => !l.up && l.size > 3.3).map(l => { const e = document.createElement('span'); e.textContent = l.name.split(/ and | in the /)[0]; $('labels').append(e); return { e, v: new THREE.Vector3(...l.at) }; });
   $('msg').hidden = true; roof();
@@ -71,7 +63,7 @@ async function load() {
 const roof = () => { const off = S.view === 'top'; house && house.children.forEach(m => m.visible = !(off && m.userData.roof)); $('labels').hidden = !off; stage.classList.toggle('in', S.view === 'in'); };
 function look() {
   const tall = Math.max(1, 1.45 / cam.aspect); let e, t; cam.fov = S.view === 'in' ? 62 : 42;
-  if (S.view === 'out') { t = [0, 1.7, 0]; e = [-13.2, 5.2, 12.8].map((v, i) => t[i] + (v - t[i]) * tall); }
+  if (S.view === 'out') { t = [0, 1.75, 0]; e = [12.7, 4.3, 9.9].map((v, i) => t[i] + (v - t[i]) * tall); }
   else if (S.view === 'top') { const k = Math.max(1, 1.15 / cam.aspect); t = [0, .4, 1.5]; e = [0, 22 * k, 7.5 * k]; } else [e, t] = PORCH;
   cam.position.set(...e); orb.target.set(...t); cam.updateProjectionMatrix(); orb.update();
 }

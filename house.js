@@ -90,12 +90,10 @@ function build(D, paint_) {
     grp = 'base';
   }
 
-  // a logo painted on a ribbed wall: it follows the ribs, and its upright strokes stand on them
+  // a logo painted on a ribbed wall: it follows the ribs
   if (paint_) {
-    const L = paint_, c = boxes[L.container], f = face(c, L.side), left = L.side === 'west' || L.side === 'south', wide = Math.max(...L.shapes.flatMap(s => s.pts.map(p => p[0])));
-    // the middle of the first stroke (200 units wide) stands on the middle of a rib
-    const at0 = f.u[0] + L.rib * PITCH + .036 - 100 * L.unit;
-    const U = x => left ? at0 + x * L.unit : at0 + (wide - x) * L.unit, V = y => c.y + L.bottom + (800 - y) * L.unit - .45;
+    const L = paint_, c = boxes[L.container], f = face(c, L.side), left = L.side === 'west' || L.side === 'south', wide = L.wide, at0 = L.start; // start: where the word begins along the wall, counted from the lower end
+    const U = x => left ? at0 + x * L.unit : at0 + (wide - x) * L.unit, V = y => L.bottom + (800 - y) * L.unit;
     for (const s of L.shapes) {
       const p = s.pts.map(([x, y]) => [U(x), V(y)]), a = Math.min(...p.map(q => q[0])), b = Math.max(...p.map(q => q[0])), cut = [a, b, ...p.map(q => q[0])];
       for (let k = Math.floor((a - f.u[0]) / PITCH); k * PITCH + f.u[0] < b; k++) for (const o of [0, .072, .14, .208]) { const u = f.u[0] + k * PITCH + o; if (u > a && u < b) cut.push(u); }
@@ -109,6 +107,11 @@ function build(D, paint_) {
   // windows and doors in an outside wall
   function hole(o, f, y) {
     const [a, b] = o.span, s = y + (o.sill || 0), h = y + o.head, F = 'matt:' + trim, t = .05, n = o.panes || 1, st = o.style || '';
+    if (st === 'logo') { // the O of the logo: a green frame, a quarter of the window wide at the sides and a fifth above and below around glass in the logo's two yellows
+      const w = (b - a) / 4, k = (h - s) / 5, G = 'paint:' + (paint_ ? paint_.letter : trim), c = [f.at(b - w, h - k, .05), f.at(a + w, h - k, .05), f.at(a + w, s + k, .05), f.at(b - w, s + k, .05)];
+      for (const e of [[a, a + w, s, h], [b - w, b, s, h], [a + w, b - w, h - k, h], [a + w, b - w, s, s + k]]) slab(G, f, ...e, -.02, .12);
+      buf('lit:#f6bd3a').pos.push(...c[0], ...c[3], ...c[1]); buf('lit:#e8952b').pos.push(...c[1], ...c[3], ...c[2]); return;
+    }
     const jam = o.type === 'open' ? paint({ set: 'cedar_clad' }) : trim;
     for (const e of [[a, a + t, s, h], [b - t, b, s, h], [a, b, h - t, h]]) slab('matt:' + jam, f, ...e, -.012, .12);
     if (o.sill || o.type !== 'open') slab('matt:' + jam, f, a, b, s, s + (o.sill ? t : .025), -.012, .12);
@@ -149,7 +152,8 @@ function build(D, paint_) {
   for (const d of D.decks || []) {
     const [x0, z0, x1, z1] = d.rect; if (d.on_roof) grp = 'roof';
     const m = 'matt:' + paint({ set: d.set || 'wood_deck' }, '#a87b4f'), alongZ = d.boards === 'z', n = Math.round((alongZ ? x1 - x0 : z1 - z0) / .145), w = (alongZ ? x1 - x0 : z1 - z0) / n;
-    for (let i = 0; i < n; i++) alongZ ? box(m, [x0 + i * w + .003, d.y - .03, z0], [x0 + (i + 1) * w - .003, d.y, z1]) : box(m, [x0, d.y - .03, z0 + i * w + .003], [x1, d.y, z0 + (i + 1) * w - .003]);
+    if (d.finish === 'polished') box('polish:' + d.tint, [x0, d.y - .06, z0], [x1, d.y, z1]); // one smooth floor in place of boards
+    else for (let i = 0; i < n; i++) alongZ ? box(m, [x0 + i * w + .003, d.y - .03, z0], [x0 + (i + 1) * w - .003, d.y, z1]) : box(m, [x0, d.y - .03, z0 + i * w + .003], [x1, d.y, z0 + (i + 1) * w - .003]);
     box('matt:#7a5a3a', [x0 + .02, d.y - (d.on_roof ? .08 : .2), z0 + .02], [x1 - .02, d.y - .032, z1 - .02]);
     if (!d.on_roof) for (let x = x0 + .2; x < x1; x += (x1 - x0 - .4) / Math.max(1, Math.round((x1 - x0) / 2.2)) - .0001) for (let z = z0 + .2; z < z1; z += (z1 - z0 - .4) / Math.max(1, Math.round((z1 - z0) / 2.2)) - .0001) box('matt:#b9b6ae', [x - .08, 0, z - .08], [x + .08, d.y - .2, z + .08]);
     for (const s of d.steps || []) { const k = Math.ceil(d.y / .185), rise = d.y / k; for (let i = 1; i < k; i++) { const v = d.y - rise * i, g = .3 * i; if (s === 'south') box(m, [x0, v - rise, z1 + g - .3], [x1, v, z1 + g]); if (s === 'north') box(m, [x0, v - rise, z0 - g], [x1, v, z0 - g + .3]); if (s === 'west') box(m, [x0 - g, v - rise, z0], [x0 - g + .3, v, z1]); if (s === 'east') box(m, [x1 + g - .3, v - rise, z0], [x1 + g, v, z1]); } }
@@ -170,7 +174,7 @@ function build(D, paint_) {
       const mix = (s, v, o) => { const p = i => (1 - v) * ((1 - s) * A[i] + s * B[i]) + v * ((1 - s) * E[i] + s * C[i]); return [p(0), p(1) + o, p(2)]; };
       const wid = Math.hypot(B[0] - A[0], B[2] - A[2]), len = Math.hypot(...E.map((v, i) => v - A[i]));
       if (g) for (let i = 0; i <= Math.round(wid / .45); i++) { const s = i / Math.round(wid / .45); bar(m, mix(s, 0, .015), mix(s, 1, .015), .03); }
-      for (const S of r.solar || []) if ((S.side || planes[0][4]) === side) { const R = S.rows || 1, w = 1.15, h = Math.min(1.74, len / R - .1); for (let i = 0; i < S.cols; i++) for (let j = 0; j < R; j++) { const s = .5 + (i - S.cols / 2) * w / wid, v = .5 + (j - R / 2) * h / len, ds = (w - .03) / wid, dv = (h - .03) / len, q = [mix(s, v, .11), mix(s + ds, v, .11), mix(s + ds, v + dv, .11), mix(s, v + dv, .11)]; quad('solar', ...q); quad('matt:#33383c', q[3], q[2], q[1], q[0]); } }
+      for (const S of r.solar || []) if ((S.side || planes[0][4]) === side) { const R = S.rows || 1, w = 1.15, h = Math.min(1.74, len / R - .1); for (let i = 0; i < S.cols; i++) for (let j = 0; j < R; j++) { const s = .5 + (i - S.cols / 2) * w / wid, v = .5 + (j - R / 2) * h / len, ds = (w - .03) / wid, dv = (h - .03) / len, q = [mix(s, v, .11), mix(s + ds, v, .11), mix(s + ds, v + dv, .11), mix(s, v + dv, .11)]; quad('solar', ...q); const k = q.map(p => [p[0], p[1] - .025, p[2]]); quad('matt:#33383c', k[3], k[2], k[1], k[0]); } }
     }
     // the closed gable ends above the boxes
     if (g && r.walls !== false) for (const c of Object.values(boxes)) if (c.y + H > r.y - .6 && c.y + H < r.y + 1) { const w = 'steel:' + (c.color || P.shell), y = c.y + H; if (alongZ) for (const [z, f] of [[c.z + .02, 1], [c.z1 - .02, 0]]) { const q = [[c.x, y, z], [c.x1, y, z], [c.x1, hgt(c.x1, z), z], [c.x, hgt(c.x, z), z]]; f ? quad(w, q[1], q[0], q[3], q[2]) : quad(w, ...q); } if (alongZ) for (const [x, f] of [[c.x + .02, 0], [c.x1 - .02, 1]]) { const q = [[x, y, c.z], [x, y, c.z1], [x, hgt(x, 0), c.z1], [x, hgt(x, 0), c.z]]; f ? quad(w, q[1], q[0], q[3], q[2]) : quad(w, ...q); } }

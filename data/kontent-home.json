@@ -24,7 +24,7 @@
   {"c":"B","side":"west","type":"slider","span":[3.4,5.4],"head":2.25,"panes":2},
   {"c":"B","side":"west","type":"door","span":[-3.7,-2.8],"head":2.15,"style":"glass"},
   {"c":"B","side":"east","type":"window","span":[3.4,5.0],"sill":0.95,"head":2.1,"panes":2},
-  {"c":"B","side":"east","type":"window","span":[0.55,1.25],"sill":1.5,"head":2.1},
+  {"c":"B","side":"east","type":"window","span":[0.82,1.38],"sill":1.54,"head":2.1,"style":"logo"},
   {"c":"B","side":"east","type":"window","span":[-3.8,-2.5],"sill":0.95,"head":2.1,"panes":2} ],
  "partitions": [
   {"c":"A","from":[-4.238,-3.95],"to":[-1.8,-3.95],"openings":[{"type":"pocket","span":[-2.72,-1.97],"hinge":"a"}]},
@@ -80,8 +80,8 @@
   {"m":"dining_set_out","p":[-0.2,0,-2.0]},{"m":"adirondack","p":[1.1,0,-5.15],"r":-115},{"m":"adirondack","p":[1.1,0,-6.3],"r":-65},{"m":"firewood_stack_200","p":[-4.7,0,-4.7],"r":-90,"on":"ground"},
   {"m":"doormat","p":[-1.5,0,-0.27],"r":90},{"m":"doormat","p":[1.5,0,0.65],"r":-90},{"m":"lantern_floor","p":[0.35,0.36,2.3],"on":"porch"},{"m":"light_wall_out","p":[-1.8,1.75,0.45],"r":90,"on":"porch"},{"m":"light_wall_out","p":[1.8,1.75,-0.1],"r":-90,"on":"porch"},{"m":"light_wall_out","p":[-1.8,1.75,-3.9],"r":90,"on":"porch"},{"m":"light_wall_out","p":[1.8,1.75,-4.3],"r":-90,"on":"porch"},
   {"m":"hammock","p":[7.2,0,1.2],"r":70,"on":"ground"},{"m":"bbq","p":[-5.4,0,-3.4],"r":-90,"on":"ground"},{"m":"rain_barrel","p":[-4.7,0,5.4],"r":-90,"on":"ground"},{"m":"heat_pump","p":[4.75,0,-5.0],"r":90,"on":"ground"},{"m":"planter_herbs","p":[-3.0,0,6.6],"r":0,"on":"ground"},{"m":"bench_out","p":[3.0,0,6.75],"on":"ground"} ],
- "decks": [ {"rect":[-1.8,-6.9,1.8,6.9],"y":0.6,"boards":"z","steps":["south","north"]} ],
+ "decks": [ {"rect":[-1.8,-6.9,1.8,6.9],"y":0.6,"boards":"z","finish":"polished","tint":"#6f2a1f","steps":["south","north"]} ],
  "roofs": [
-  {"type": "gable", "rect": [-4.95, -7.3, 4.95, 7.3], "y": 3.16, "rise": 1.55, "high": "north", "set": "steel_galvanized", "soffit": "shiplap", "soffit_tint": "#b9d3d6", "posts": [[-1.86, -5.9, 3.346], [-1.86, -2.95, 3.346], [-1.86, 0, 3.346], [-1.86, 2.95, 3.346], [-1.86, 5.9, 3.346], [1.86, -5.9, 3.346], [1.86, -2.95, 3.346], [1.86, 0, 3.346], [1.86, 2.95, 3.346], [1.86, 5.9, 3.346]], "solar": [{"cols": 8, "rows": 2, "side": "east"}]} ],
+  {"type": "gable", "rect": [-4.95, -7.3, 4.95, 7.3], "y": 3.16, "rise": 1.55, "high": "north", "set": "steel_galvanized", "soffit": "shiplap", "soffit_tint": "#b9d3d6", "posts": [[-1.86, -5.9, 3.346], [-1.86, -2.95, 3.346], [-1.86, 0, 3.346], [-1.86, 2.95, 3.346], [-1.86, 5.9, 3.346], [1.86, -5.9, 3.346], [1.86, -2.95, 3.346], [1.86, 0, 3.346], [1.86, 2.95, 3.346], [1.86, 5.9, 3.346]], "solar": [{"cols": 8, "rows": 2, "side": "east"}, {"cols": 8, "rows": 2, "side": "west"}]} ],
  "hero": {"eye":[3.0,2.0,16.4],"look":[-0.15,2.05,0.0],"fov":42}
 }

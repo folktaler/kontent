@@ -1,4 +1,4 @@
-{"note": "The Kontent logo, painted on a wall. The shapes are those of the logo file, 800 units high. The name and the logo are not part of the open licence.", "container": "A", "side": "west", "rib": 19, "unit": 0.0009266666666666668, "bottom": 0.735, "letter": "#1f5e48", "shapes": [
+{"note": "The Kontent logo, painted on a wall. The shapes are those of the logo file, 800 units high. The O is a real window: the opening with the style logo in kontent-home.json. The name and the logo are not part of the open licence.", "container": "B", "side": "east", "start": -2.33, "wide": 6200, "unit": 0.0007, "bottom": 2.16, "letter": "#1f5e48", "shapes": [
   {"fill": "letter", "pts": [[0, 0], [200, 0], [200, 800], [0, 800]]}, 
   {"fill": "letter", "pts": [[499, 0], [800, 0], [200, 533.3], [200, 265.7]]}, 
   {"fill": "letter", "pts": [[200, 534.3], [200, 266.7], [800, 800], [499, 800]]}, 
@@ -15,10 +15,4 @@
   {"fill": "letter", "pts": [[5100, 0], [5300, 0], [5300, 800], [5100, 800]]}, 
   {"fill": "letter", "pts": [[4700, 0], [5100, 485.5], [5100, 800], [4700, 314.5]]}, 
   {"fill": "letter", "pts": [[5400, 0], [6200, 0], [6200, 160], [5400, 160]]}, 
-  {"fill": "letter", "pts": [[5700, 160], [5900, 160], [5900, 800], [5700, 800]]}, 
-  {"fill": "letter", "pts": [[900, 0], [1100, 0], [1100, 800], [900, 800]]}, 
-  {"fill": "letter", "pts": [[1500, 0], [1700, 0], [1700, 800], [1500, 800]]}, 
-  {"fill": "letter", "pts": [[1100, 0], [1500, 0], [1500, 160], [1100, 160]]}, 
-  {"fill": "letter", "pts": [[1100, 640], [1500, 640], [1500, 800], [1100, 800]]}, 
-  {"fill": "#e8952b", "pts": [[1100, 160], [1500, 160], [1500, 640], [1100, 640]]}, 
-  {"fill": "#f6bd3a", "pts": [[1100, 160], [1500, 160], [1100, 640]]}]}
+  {"fill": "letter", "pts": [[5700, 160], [5900, 160], [5900, 800], [5700, 800]]}]}
