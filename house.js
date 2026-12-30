@@ -125,6 +125,16 @@ function build(D, paint_) {
       else { slab('glass', f, a + .13, b - .13, s + .13, h - .13, .06, .07); for (const e of [[a + t, a + .13, s, h - t], [b - .13, b - t, s, h - t], [a + t, b - t, s + .02, s + .13], [a + t, b - t, h - .15, h - t]]) slab(F, f, ...e, .04, .085); }
       slab('metal:#c9b88f', f, b - .12, b - .09, s + .95, s + 1.1, .005, .04); return;
     }
+    if (st === 'pair') { // two glass doors that swing out from the sides (drawn for a south wall), with a slim rail across, as the floor is above the ground
+      const w = (b - a) / 2 - t, z = f.at(0, 0, .02)[2], lo = s + .03, hi = h - t, turn = o.open || 0;
+      for (const [x, sign] of [[a + t, 1], [b - t, -1]]) {
+        const at = { x, y: 0, z, r: -sign * turn }, B = (m, u0, u1, v0, v1, k) => box(m, [Math.min(sign * u0, sign * u1), v0, -k], [Math.max(sign * u0, sign * u1), v1, k], at);
+        for (const e of [[0, .06, lo, hi], [w - .06, w, lo, hi], [.06, w - .06, hi - .06, hi], [.06, w - .06, lo, lo + .09]]) B(F, ...e, .02);
+        B('glass', .06, w - .06, lo + .09, hi - .06, .005); B('metal:#c9b88f', w - .045, w - .02, lo + .95, lo + 1.12, .045);
+      }
+      if (o.rail) { const v = y + o.rail; slab(F, f, a + t, b - t, v - .03, v, .06, .09); slab(F, f, a + t, b - t, y + .08, y + .1, .065, .085); const n = Math.round((b - a - 2 * t) / .1); for (let i = 1; i < n; i++) { const u = a + t + (b - a - 2 * t) * i / n; slab(F, f, u - .006, u + .006, y + .1, v - .03, .069, .081); } }
+      return;
+    }
     if (st.includes('louvre')) { for (let i = 1; i < n; i++) { const u = a + (b - a) * i / n; slab(F, f, u - .025, u + .025, s, h, .02, .1); } const k = Math.max(3, Math.round((h - s - .1) / .11)); for (let i = 0; i < k; i++) { const v = s + t + (h - s - 2 * t) * (i + .5) / k, p = f.at(a + t, v - .028, .02), q = f.at(b - t, v - .028, .02), r = f.at(b - t, v + .028, .1), w = f.at(a + t, v + .028, .1); quad('slat', p, q, r, w); } return; }
     for (let i = 1; i < n; i++) { const u = a + (b - a) * i / n; slab(F, f, u - .025, u + .025, s, h, .02, .09); }
     slab('glass', f, a + t, b - t, s + .03, h - t, .055, .065);
