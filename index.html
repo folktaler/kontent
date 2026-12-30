@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pera പെര, a Kontent home</title>
 <meta name="description" content="A home made from 2 upcycled shipping containers, by Kontent Container Company.">
-<meta property="og:title" content="Pera പെര, a Kontent home"><meta property="og:description" content="A home made from 2 upcycled shipping containers, by Kontent Container Company."><meta property="og:type" content="website"><meta property="og:url" content="https://kontent.cc/"><meta property="og:image" content="https://kontent.cc/pera-share-10.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A white home made from 2 upcycled shipping containers, with clay tiles on the floor between them and on the verandah around it, and solar panels on the roof"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#b9d6df">
+<meta property="og:title" content="Pera പെര, a Kontent home"><meta property="og:description" content="A home made from 2 upcycled shipping containers, by Kontent Container Company."><meta property="og:type" content="website"><meta property="og:url" content="https://kontent.cc/"><meta property="og:image" content="https://kontent.cc/pera-share-11.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A white home made from 2 upcycled shipping containers, with clay tiles on the floor between them and on the verandah around it, and solar panels on the roof"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#b9d6df">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
 @font-face{font-family:Archivo;src:url(lib/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
@@ -13,7 +13,7 @@ header{background:var(--g);padding:10px max(16px,calc(50vw - 620px))}header svg{
 #stage{position:relative;flex:1;min-height:440px;background:linear-gradient(#b9d6df,#eef3ee 75%);overflow:hidden;color:var(--ink)}
 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
 .top{position:absolute;inset:auto 0 0;padding:0 max(16px,calc(50vw - 620px)) 10px;pointer-events:none}@media(max-width:760px){.top{bottom:66px}}
-h1{margin:0;font-size:clamp(28px,4vw,40px);line-height:1.02;font-weight:750;font-stretch:88%;letter-spacing:-.01em}#stage.in h1{width:fit-content;background:#fffffff0;padding:4px 10px;border-radius:8px}[hidden]{display:none!important}#stage.flat .bar{display:none}#stage.flat{background:url(still.jpg?v=bd5bfcd4) 72% 50%/cover}#stage.flat .top{bottom:0}#stage.flat #msg{inset:16px 16px auto;background:#fffffff0;border-radius:8px;padding:8px}
+h1{margin:0;font-size:clamp(28px,4vw,40px);line-height:1.02;font-weight:750;font-stretch:88%;letter-spacing:-.01em}#stage.in h1{width:fit-content;background:#fffffff0;padding:4px 10px;border-radius:8px}[hidden]{display:none!important}#stage.flat .bar{display:none}#stage.flat{background:url(still.jpg?v=47e2dd1a) 72% 50%/cover}#stage.flat .top{bottom:0}#stage.flat #msg{inset:16px 16px auto;background:#fffffff0;border-radius:8px;padding:8px}
 dt{font-family:Archivo,Manjari,'Noto Sans Malayalam',sans-serif}h1 [lang=ml]{font-family:Manjari,'Noto Sans Malayalam','Malayalam MN',sans-serif;font-stretch:100%;font-weight:700;display:block;font-size:.55em;line-height:1.35;letter-spacing:0}
 .bar{position:absolute;inset:auto 0 0;padding:12px max(12px,calc(50vw - 620px)) 14px;display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;pointer-events:none}
 .seg{display:flex;background:var(--paper);border-radius:12px;padding:3px;pointer-events:auto;box-shadow:0 2px 14px #14231d2e}
@@ -30,7 +30,7 @@ footer{padding:9px max(16px,calc(50vw - 620px)) 11px;font-size:12.5px;line-heigh
 <footer><p>This is an idea, not a building plan. A structural engineer has to check it before any steel is cut.</p><p>Kontent, by <a href="https://folktaler.com">folktaler</a>. Based on The Dogtrot by Brandon Hoult. <a href="credits.html">Credits and licence</a></p></footer>
 <script src="lib/three.min.js"></script>
 <script src="lib/OrbitControls.js"></script>
-<script src="house.js?v=4b3e2d5b"></script>
+<script src="house.js?v=bd8441b7"></script>
 <script>(() => {
 const $ = i => document.getElementById(i);
 // The name of the home: in English, then in Malayalam.
@@ -44,7 +44,7 @@ catch { stage.classList.add('flat'); $('msg').textContent = 'This browser can’
 R.outputEncoding = THREE.sRGBEncoding; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.12;
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(42, 1, .1, 200), orb = new THREE.OrbitControls(cam, $('c'));
 Object.assign(orb, { enableDamping: true, maxPolarAngle: Math.PI / 2 - .02, minDistance: 1.5, maxDistance: 45 });
-scene.add(new THREE.HemisphereLight('#e4f1f7', '#8d8a72', .8)); const sun = new THREE.DirectionalLight('#fff1d8', 1.75); sun.position.set(17, 9.5, 17); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 14, bottom: -14, near: 1, far: 60 }); sun.shadow.bias = -.0004; sun.shadow.normalBias = .06; scene.add(sun);
+scene.add(new THREE.HemisphereLight('#e4f1f7', '#bdb9ae', .8)); const sun = new THREE.DirectionalLight('#fff1d8', 1.75); sun.position.set(17, 9.5, 17); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 14, bottom: -14, near: 1, far: 60 }); sun.shadow.bias = -.0004; sun.shadow.normalBias = .06; scene.add(sun);
 // soft slanting light on the sides the sun doesn't reach, so the ribs show there too
 for (const [x, y, z, i] of [[-14, 4, -9, .85], [11, 3, -14, .3]]) { const l = new THREE.DirectionalLight('#eaf2f5', i); l.position.set(x, y, z); scene.add(l); }
 const ground = new THREE.Mesh(new THREE.CircleGeometry(17, 72), new THREE.MeshStandardMaterial({ color: '#93a56b', roughness: 1 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);

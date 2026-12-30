@@ -248,7 +248,7 @@ function build(D, paint_) {
 
   for (const d of D.decks || []) {
     const [x0, z0, x1, z1] = d.rect; if (d.on_roof) grp = 'roof';
-    const m = 'matt:' + paint({ set: d.set || 'wood_deck' }, '#a87b4f'), alongZ = d.boards === 'z', n = Math.round((alongZ ? x1 - x0 : z1 - z0) / .145), w = (alongZ ? x1 - x0 : z1 - z0) / n;
+    const m = 'matt:' + paint({ set: d.set || 'wood_deck', tint: d.wood }, '#a87b4f'), alongZ = d.boards === 'z', n = Math.round((alongZ ? x1 - x0 : z1 - z0) / .145), w = (alongZ ? x1 - x0 : z1 - z0) / n;
     if (d.finish === 'polished' || d.finish === 'tiles') box(d.finish === 'tiles' ? tiled(d.tint, x0, z0, x1, z1, .3) : 'polish:' + d.tint, [x0, d.y - .06, z0], [x1, d.y, z1]); // one smooth floor in place of boards
     else for (let i = 0; i < n; i++) alongZ ? box(m, [x0 + i * w + .003, d.y - .03, z0], [x0 + (i + 1) * w - .003, d.y, z1]) : box(m, [x0, d.y - .03, z0 + i * w + .003], [x1, d.y, z0 + (i + 1) * w - .003]);
     box('matt:#7a5a3a', [x0 + .02, d.y - (d.on_roof ? .08 : .2), z0 + .02], [x1 - .02, d.y - .032, z1 - .02]);
