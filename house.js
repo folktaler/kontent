@@ -11,7 +11,7 @@ const paint = (f, d) => (f && (f.tint || COL[f.set])) || d;
 const PITCH = .278, ribDepth = d => { const t = (d % PITCH + PITCH) % PITCH; return .012 + .036 * (t < .072 ? 0 : t < .14 ? (t - .072) / .068 : t < .208 ? 1 : 1 - (t - .208) / .07); };
 
 function build(D, paint_) {
-  const parts = {}, labels = []; let sash = null;
+  const parts = {}, labels = [], ends = [], hinges = [], arms = []; let sash = null;
   const P = D.palette, trim = P.trim || '#2b2d2e', T = P.item_tints || {};
   let grp = 'base';
   const buf = (mat) => (parts[grp + '|' + mat] ||= { group: grp, mat, pos: [] });
@@ -125,15 +125,27 @@ function build(D, paint_) {
       else { slab('glass', f, a + .13, b - .13, s + .13, h - .13, .06, .07); for (const e of [[a + t, a + .13, s, h - t], [b - .13, b - t, s, h - t], [a + t, b - t, s + .02, s + .13], [a + t, b - t, h - .15, h - t]]) slab(F, f, ...e, .04, .085); }
       slab('metal:#c9b88f', f, b - .12, b - .09, s + .95, s + 1.1, .005, .04); return;
     }
-    if (st === 'pair') { // two glass doors that swing out from the sides (drawn for a south wall), with a slim rail across, as the floor is above the ground
-      const w = (b - a) / 2 - t, z = f.at(0, 0, .02)[2], lo = s + .03, hi = h - t, turn = o.open || 0;
-      for (const [x, sign] of [[a + t, 1], [b - t, -1]]) {
-        const at = { x, y: 0, z, r: -sign * turn }, B = (m, u0, u1, v0, v1, k) => box(m, [Math.min(sign * u0, sign * u1), v0, -k], [Math.max(sign * u0, sign * u1), v1, k], at);
-        for (const e of [[0, .06, lo, hi], [w - .06, w, lo, hi], [.06, w - .06, hi - .06, hi], [.06, w - .06, lo, lo + .09]]) B(F, ...e, .02);
-        B('glass', .06, w - .06, lo + .09, hi - .06, .005); B('metal:#c9b88f', w - .045, w - .02, lo + .95, lo + 1.12, .045);
-      }
-      if (o.rail) { const v = y + o.rail; slab(F, f, a + t, b - t, v - .03, v, .06, .09); slab(F, f, a + t, b - t, y + .08, y + .1, .065, .085); const n = Math.round((b - a - 2 * t) / .1); for (let i = 1; i < n; i++) { const u = a + t + (b - a - 2 * t) * i / n; slab(F, f, u - .006, u + .006, y + .1, v - .03, .069, .081); } }
-      return;
+    if (st === 'fold') { // the end wall splits across the middle: the glass top half swings up as a shade, the solid lower half folds down as a balcony
+      // drawn shut, with the railing standing off the deck side; `hinges` say how each part turns when it opens (south walls only)
+      const id = 'end' + ends.length, z = f.at(0, 0, 0)[2], x0 = a + t + .004, x1 = b - t - .004, m = s + o.split, top = h - t, th = .076, py = s - th, pz = z - th, R = o.rail, L = m - .006, steel = 'steel:' + P.shell, wood = 'matt:' + COL.wood_deck;
+      ends.push({ id, at: [(a + b) / 2, (s + h) / 2, z], size: [b - a, h - s] });
+      box('matt:' + trim, [a, s - .06, z - .1], [b, s, z + th - .006]); // a fixed threshold, as deep as the folded floor is thick
+      const part = (n, parent, at, axis, turn, fold) => { grp = id + n; hinges.push({ id: grp, end: id, parent: parent && id + parent, at, axis, turn, fold }); };
+      part('top', '', [0, top, z], 'x', -Math.PI / 2);
+      for (const e of [[x0, x0 + .06, m + .006, top], [x1 - .06, x1, m + .006, top], [x0, x1, top - .06, top], [x0, x1, m + .006, m + .066]]) box(F, [e[0], e[2], z - .05], [e[1], e[3], z]);
+      box('glass', [x0 + .06, m + .066, z - .03], [x1 - .06, top - .06, z - .022]);
+      part('floor', '', [0, py, z], 'x', Math.PI / 2);
+      box(steel, [x0 + .04, s + .044, z - .03], [x1 - .04, L - .04, z - .004]); box('matt:#7a5a3a', [x0 + .04, s + .044, z - .052], [x1 - .04, L - .04, z - .03]);
+      for (const e of [[x0, x0 + .04, s + .004, L], [x1 - .04, x1, s + .004, L], [x0, x1, s + .004, s + .044], [x0, x1, L - .04, L]]) box(F, [e[0], e[2], pz + .002], [e[1], e[3], z]);
+      const n = Math.round((L - s - .08) / .12), w = (L - s - .08) / n; for (let i = 0; i < n; i++) box(wood, [x0 + .04, s + .044 + i * w + .003, pz], [x1 - .04, s + .044 + (i + 1) * w - .003, z - .05]);
+      // three railings that fold flat on the deck, one over the other: at(u, v) with u along the edge and v up from the deck
+      const rail = (at, u0, u1) => { const k = Math.round((u1 - u0) / .1); bar(F, at(u0, R), at(u1, R), .035); bar(F, at(u0, .08), at(u1, .08), .02); for (let i = 0; i <= k; i++) { const u = u0 + (u1 - u0) * i / k, e = i % k === 0; bar(F, at(u, e ? 0 : .08), at(u, R), e ? .032 : .012); } };
+      part('left', 'floor', [x0 + .02, 0, pz], 'y', -Math.PI / 2, 1); rail((u, v) => [x0 + .02, u, pz - v], s + .06, L - .07);
+      part('right', 'floor', [x1 - .02, 0, pz - .03], 'y', Math.PI / 2, 1); rail((u, v) => [x1 - .02, u, pz - v], s + .06, L - .07);
+      part('front', 'floor', [0, L - .02, pz - .06], 'x', -Math.PI / 2, 1); rail((u, v) => [u, L - .02, pz - v], x0 + .02, x1 - .02);
+      // cables that hold the floor and struts that hold the shade: from a fixed point on the frame to a point on the moving part
+      for (const x of [a + .022, b - .022]) { arms.push({ from: [x, s + 1.45, z + .03], to: [x, L - .06, z + .02], on: id + 'floor', t: .014 }, { from: [x, s + 1.55, z + .03], to: [x, top - .4, z + .02], on: id + 'top', t: .026 }); }
+      grp = 'base'; return;
     }
     if (st.includes('louvre')) { for (let i = 1; i < n; i++) { const u = a + (b - a) * i / n; slab(F, f, u - .025, u + .025, s, h, .02, .1); } const k = Math.max(3, Math.round((h - s - .1) / .11)); for (let i = 0; i < k; i++) { const v = s + t + (h - s - 2 * t) * (i + .5) / k, p = f.at(a + t, v - .028, .02), q = f.at(b - t, v - .028, .02), r = f.at(b - t, v + .028, .1), w = f.at(a + t, v + .028, .1); quad('slat', p, q, r, w); } return; }
     for (let i = 1; i < n; i++) { const u = a + (b - a) * i / n; slab(F, f, u - .025, u + .025, s, h, .02, .09); }
@@ -251,7 +263,7 @@ function build(D, paint_) {
     grp = 'base';
   }
   function g0() { return (D.roofs || []).some(r => r.type === 'gable'); }
-  return { parts: Object.values(parts), labels, sash, boxes: Object.values(boxes) };
+  return { parts: Object.values(parts), labels, sash, ends, hinges, arms, boxes: Object.values(boxes) };
 }
 if (typeof module !== 'undefined') module.exports = { build }; else root.buildHouse = build;
 })(this);
