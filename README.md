@@ -21,6 +21,6 @@ This is an idea, not a building plan. A structural engineer has to check the des
 
 The design files, the drawing code and the page are under GPL-3.0, see `LICENSE`. Design copyright Brandon Hoult. Changed since 30 December 2026 by [folktaler](https://folktaler.com); each change is listed in `CHANGES.md`.
 
-`lib/` holds three.js (MIT) and the Archivo and Anek Malayalam typefaces (SIL Open Font License), each with its own licence beside it.
+`lib/` holds three.js (MIT) and the Archivo and Manjari typefaces (SIL Open Font License), each with its own licence beside it.
 
 The Kontent name and logo (`icon.svg`, `data/logo.json` and the logo on the page) are not part of the open licence.

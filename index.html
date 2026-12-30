@@ -6,7 +6,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
 @font-face{font-family:Archivo;src:url(lib/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-@font-face{font-family:"Anek Malayalam";src:url(lib/anek-malayalam.woff2) format("woff2");font-weight:100 800;font-display:swap;unicode-range:U+0D00-0D7F,U+200C-200D,U+25CC}
+@font-face{font-family:Manjari;src:url(lib/manjari.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0D00-0D7F,U+200C-200D,U+25CC}
 :root{color-scheme:light;--g:#1f5e48;--ink:#14231d;--sky:#d5e6ea;--paper:#fff;--sun:#f6bd3a}
 *{box-sizing:border-box;min-width:0}body{margin:0;background:var(--g);color:#fff;font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;min-height:100svh}
 header{background:var(--g);padding:10px max(16px,calc(50vw - 620px))}header svg{display:block;width:170px;height:auto}header{position:relative}.tm{position:absolute;margin:-24px 0 0 174px;font-size:10px;line-height:1;font-weight:600}header .cc{margin-top:6px;margin-bottom:-2px;overflow:visible}
@@ -14,7 +14,7 @@ header{background:var(--g);padding:10px max(16px,calc(50vw - 620px))}header svg{
 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
 .top{position:absolute;inset:auto 0 0;padding:0 max(16px,calc(50vw - 620px)) 10px;pointer-events:none}@media(max-width:760px){.top{bottom:66px}}
 h1{margin:0;font-size:clamp(28px,4vw,40px);line-height:1.02;font-weight:750;font-stretch:88%;letter-spacing:-.01em}#stage.in h1{width:fit-content;background:#fffffff0;padding:4px 10px;border-radius:8px}[hidden]{display:none!important}#stage.flat .bar{display:none}#stage.flat{background:url(still.jpg) 72% 50%/cover}#stage.flat .top{bottom:0}#stage.flat #msg{inset:16px 16px auto;background:#fffffff0;border-radius:8px;padding:8px}
-dt{font-family:Archivo,'Anek Malayalam','Noto Sans Malayalam',sans-serif}h1 [lang=ml]{font-family:'Anek Malayalam','Noto Sans Malayalam','Malayalam MN',sans-serif;font-stretch:100%;font-weight:600;display:block;font-size:.5em;line-height:1.35;letter-spacing:0}
+dt{font-family:Archivo,Manjari,'Noto Sans Malayalam',sans-serif}h1 [lang=ml]{font-family:Manjari,'Noto Sans Malayalam','Malayalam MN',sans-serif;font-stretch:100%;font-weight:700;display:block;font-size:.55em;line-height:1.35;letter-spacing:0}
 .bar{position:absolute;inset:auto 0 0;padding:12px max(12px,calc(50vw - 620px)) 14px;display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;pointer-events:none}
 .seg{display:flex;background:var(--paper);border-radius:12px;padding:3px;pointer-events:auto;box-shadow:0 2px 14px #14231d2e}
 .seg button{border:0;background:none;color:var(--ink);font:600 15px/1.15 Archivo,sans-serif;min-height:44px;padding:4px 13px;border-radius:9px;cursor:pointer}
