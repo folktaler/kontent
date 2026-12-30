@@ -10,7 +10,7 @@ const paint = (f, d) => (f && (f.tint || COL[f.set])) || d;
 // how deep the ribbed steel lies at a distance t along a wall: .012 on a raised rib, .048 in a groove
 const PITCH = .278, ribDepth = d => { const t = (d % PITCH + PITCH) % PITCH; return .012 + .036 * (t < .072 ? 0 : t < .14 ? (t - .072) / .068 : t < .208 ? 1 : 1 - (t - .208) / .07); };
 
-// The thinna: a running red oxide seat round the two boxes, on its own legs, open below for air and cats.
+// The thinna: a running red oxide verandah at sitting height round the two boxes, on its own legs, open below for air and cats.
 // Reads D.thinna from the design file. In house.js, call it as  thinna(D.thinna, boxes, buf, box);  just before "// inside walls".
 function thinna(T, boxes, buf, box) {
   if (!T) return;
@@ -29,14 +29,15 @@ function thinna(T, boxes, buf, box) {
   const run = (u0, u1, n, at, ends) => {
     const w = (u1 - u0) / n;
     for (let i = 0; i < n; i++) { // the tops: separate slabs, front edge rounded, falling 6 mm to the front so that rain runs off
-      const f = off + W, y = H - .006, a = [[off, H - S], [f - B * .5, H - S], [f, H - S + B * .5], [f, y - B], [f - B * .3, y - B * .3], [f - B, y], [off, H]];
-      push(top, a, u0 + i * w + J / 2, u0 + (i + 1) * w - J / 2, (d, v, u) => at(u, v, d));
+      const N = T.rows || 1, f = off + W, y = H - .006, s = k => off + W * k / N, fall = d => H - .006 * (d - off) / W, a = [[s(N - 1) + (N > 1 ? J / 2 : 0), H - S], [f - B * .5, H - S], [f, H - S + B * .5], [f, y - B], [f - B * .3, y - B * .3], [f - B, y], [s(N - 1) + (N > 1 ? J / 2 : 0), fall(s(N - 1))]];
+      for (let k = 0; k < N; k++) { const p = s(k) + (k ? J / 2 : 0), q = s(k + 1) - J / 2; push(top, k === N - 1 ? a : [[p, H - S], [q, H - S], [q, fall(q)], [p, fall(p)]], u0 + i * w + J / 2, u0 + (i + 1) * w - J / 2, (d, v, u) => at(u, v, d)); }
     }
     for (let i = 0; i <= n; i++) { // the legs: one under each joint, spreading at the top, so the openings have round corners
       const first = i === 0, last = i === n, lw = first ? ends[0] : last ? ends[1] : L, a = first ? u0 : last ? u1 - lw : u0 + i * w - L / 2, b = a + lw, g = H - S, l = [], r = [];
       for (let k = 0; k <= 6; k++) { const q = Math.PI / 2 * k / 6, s = R * (1 - Math.cos(q)), v = g - R + R * Math.sin(q); if (!first) l.push([a - s, v]); if (!last) r.push([b + s, v]); }
       const from = first && ends[2] || last && ends[2] ? off : off + K, rows = [[a, b, 0], ...Array.from({ length: 7 }, (_, k) => [first ? a : l[k][0], last ? b : r[k][0], l[k] ? l[k][1] : r[k][1]])];
-      for (let k = 0; k + 1 < rows.length; k++) { const [p, q, v] = rows[k], [s, t, w] = rows[k + 1]; push(low, [[p, v], [q, v], [t, w], [s, w]], from, off + W - I, at); }
+      for (let k = 0; k + 1 < rows.length; k++) { const [p, q, v] = rows[k], [s, t, w] = rows[k + 1]; for (const [d0, d1] of T.leg_deep ? [[from, from + T.leg_deep], [off + W - I - T.leg_deep, off + W - I]] : [[from, off + W - I]]) push(low, [[p, v], [q, v], [t, w], [s, w]], d0, d1, at); }
+      if (T.leg_deep) push(low, [[a, g - T.beam], [b, g - T.beam], [b, g], [a, g]], from + T.leg_deep, off + W - I - T.leg_deep, at); // the beam between them: under it cats walk along the house
     }
   };
   for (const c of Object.values(boxes)) {
@@ -62,7 +63,7 @@ function thinna(T, boxes, buf, box) {
 }
 
 function build(D, paint_) {
-  const parts = {}, labels = [], ends = [], hinges = [], arms = []; let sash = null;
+  const parts = {}, labels = [], ends = [], hinges = []; let sash = null;
   const P = D.palette, trim = P.trim || '#2b2d2e', T = P.item_tints || {};
   let grp = 'base';
   const buf = (mat) => (parts[grp + '|' + mat] ||= { group: grp, mat, pos: [] });
@@ -176,26 +177,17 @@ function build(D, paint_) {
       else { slab('glass', f, a + .13, b - .13, s + .13, h - .13, .06, .07); for (const e of [[a + t, a + .13, s, h - t], [b - .13, b - t, s, h - t], [a + t, b - t, s + .02, s + .13], [a + t, b - t, h - .15, h - t]]) slab(F, f, ...e, .04, .085); }
       slab('metal:#c9b88f', f, b - .12, b - .09, s + .95, s + 1.1, .005, .04); return;
     }
-    if (st === 'fold') { // the end wall splits across the middle: the glass top half swings up as a shade, the solid lower half folds down as a balcony
-      // drawn shut, with the railing standing off the deck side; `hinges` say how each part turns when it opens (south walls only)
-      const id = 'end' + ends.length, z = f.at(0, 0, 0)[2], x0 = a + t + .004, x1 = b - t - .004, m = s + o.split, top = h - t, th = .076, py = s - th, pz = z - th, R = o.rail, L = m - .006, steel = 'steel:' + P.shell, wood = 'matt:' + COL.wood_deck;
-      ends.push({ id, at: [(a + b) / 2, (s + h) / 2, z], size: [b - a, h - s] });
-      box('matt:' + trim, [a, s - .06, z - .1], [b, s, z + th - .006]); // a fixed threshold, as deep as the folded floor is thick
-      const part = (n, parent, at, axis, turn, fold) => { grp = id + n; hinges.push({ id: grp, end: id, parent: parent && id + parent, at, axis, turn, fold }); };
-      part('top', '', [0, top, z], 'x', -Math.PI / 2);
-      for (const e of [[x0, x0 + .06, m + .006, top], [x1 - .06, x1, m + .006, top], [x0, x1, top - .06, top], [x0, x1, m + .006, m + .066]]) box(F, [e[0], e[2], z - .05], [e[1], e[3], z]);
-      box('glass', [x0 + .06, m + .066, z - .03], [x1 - .06, top - .06, z - .022]);
-      part('floor', '', [0, py, z], 'x', Math.PI / 2);
-      box(steel, [x0 + .04, s + .044, z - .03], [x1 - .04, L - .04, z - .004]); box('matt:#7a5a3a', [x0 + .04, s + .044, z - .052], [x1 - .04, L - .04, z - .03]);
-      for (const e of [[x0, x0 + .04, s + .004, L], [x1 - .04, x1, s + .004, L], [x0, x1, s + .004, s + .044], [x0, x1, L - .04, L]]) box(F, [e[0], e[2], pz + .002], [e[1], e[3], z]);
-      const n = Math.round((L - s - .08) / .12), w = (L - s - .08) / n; for (let i = 0; i < n; i++) box(wood, [x0 + .04, s + .044 + i * w + .003, pz], [x1 - .04, s + .044 + (i + 1) * w - .003, z - .05]);
-      // three railings that fold flat on the deck, one over the other: at(u, v) with u along the edge and v up from the deck
-      const rail = (at, u0, u1) => { const k = Math.round((u1 - u0) / .1); bar(F, at(u0, R), at(u1, R), .035); bar(F, at(u0, .08), at(u1, .08), .02); for (let i = 0; i <= k; i++) { const u = u0 + (u1 - u0) * i / k, e = i % k === 0; bar(F, at(u, e ? 0 : .08), at(u, R), e ? .032 : .012); } };
-      part('left', 'floor', [x0 + .02, 0, pz], 'y', -Math.PI / 2, 1); rail((u, v) => [x0 + .02, u, pz - v], s + .06, L - .07);
-      part('right', 'floor', [x1 - .02, 0, pz - .03], 'y', Math.PI / 2, 1); rail((u, v) => [x1 - .02, u, pz - v], s + .06, L - .07);
-      part('front', 'floor', [0, L - .02, pz - .06], 'x', -Math.PI / 2, 1); rail((u, v) => [u, L - .02, pz - v], x0 + .02, x1 - .02);
-      // cables that hold the floor and struts that hold the shade: from a fixed point on the frame to a point on the moving part
-      for (const x of [a + .022, b - .022]) { arms.push({ from: [x, s + 1.45, z + .03], to: [x, L - .06, z + .02], on: id + 'floor', t: .014 }, { from: [x, s + 1.55, z + .03], to: [x, top - .4, z + .02], on: id + 'top', t: .026 }); }
+    if (st === 'slide') { // glass leaves on rails outside the wall: open, they stand one over the other beside the opening (`stack`: at its low or its high end). Drawn shut; south walls only
+      const id = 'end' + ends.length, z = f.at(0, 0, 0)[2], dir = o.stack === 'low' ? -1 : 1, step = (b - a) / n, over = .035, lo = s + .01, hi = h + .02, e0 = dir < 0 ? a - step - over : a, e1 = dir < 0 ? b : b + step + over, deep = .03 + n * .05;
+      ends.push({ id, at: [(a + b) / 2, (s + h) / 2, z + .1], size: [b - a, h - s] });
+      box(F, [e0, s - .06, z], [e1, s, z + deep]); box(F, [e0, h - .01, z], [e1, h + .08, z + deep]); // the lower and the upper rail
+      box(F, [a, s - .02, z - .1], [b, s + .004, z]);
+      for (let i = 0; i < n; i++) { // leaf 0 is the one beside the stack and moves least
+        const x0 = dir < 0 ? a + i * step - over : b - (i + 1) * step, x1 = x0 + step + over, zi = z + .03 + i * .05, q = .045;
+        grp = id + 'leaf' + i; hinges.push({ id: grp, end: id, at: [0, 0, 0], slide: dir * (i + 1) * step });
+        for (const e of [[x0, x0 + q, lo, hi], [x1 - q, x1, lo, hi], [x0, x1, hi - .06, hi], [x0, x1, lo, lo + .08]]) box(F, [e[0], e[2], zi], [e[1], e[3], zi + .036]);
+        box('glass', [x0 + q, lo + .08, zi + .014], [x1 - q, hi - .06, zi + .022]);
+      }
       grp = 'base'; return;
     }
     if (st.includes('louvre')) { for (let i = 1; i < n; i++) { const u = a + (b - a) * i / n; slab(F, f, u - .025, u + .025, s, h, .02, .1); } const k = Math.max(3, Math.round((h - s - .1) / .11)); for (let i = 0; i < k; i++) { const v = s + t + (h - s - 2 * t) * (i + .5) / k, p = f.at(a + t, v - .028, .02), q = f.at(b - t, v - .028, .02), r = f.at(b - t, v + .028, .1), w = f.at(a + t, v + .028, .1); quad('slat', p, q, r, w); } return; }
@@ -252,7 +244,7 @@ function build(D, paint_) {
       const mix = (s, v, o) => { const p = i => (1 - v) * ((1 - s) * A[i] + s * B[i]) + v * ((1 - s) * E[i] + s * C[i]); return [p(0), p(1) + o, p(2)]; };
       const wid = Math.hypot(B[0] - A[0], B[2] - A[2]), len = Math.hypot(...E.map((v, i) => v - A[i]));
       if (g) for (let i = 0; i <= Math.round(wid / .45); i++) { const s = i / Math.round(wid / .45); bar(m, mix(s, 0, .015), mix(s, 1, .015), .03); }
-      for (const S of r.solar || []) if ((S.side || planes[0][4]) === side) { const R = S.rows || 1, w = 1.15, h = Math.min(1.74, len / R - .1); for (let i = 0; i < S.cols; i++) for (let j = 0; j < R; j++) { const s = .5 + (i - S.cols / 2) * w / wid, v = .5 + (j - R / 2) * h / len, ds = (w - .03) / wid, dv = (h - .03) / len, q = [mix(s, v, .11), mix(s + ds, v, .11), mix(s + ds, v + dv, .11), mix(s, v + dv, .11)]; quad('solar', ...q); const k = q.map(p => [p[0], p[1] - .025, p[2]]); quad('matt:#33383c', k[3], k[2], k[1], k[0]); } }
+      for (const S of r.solar || []) if ((S.side || planes[0][4]) === side) { const R = S.rows || 1, w = 1.15, h = Math.min(1.74, len / R - .1); for (let i = 0; i < S.cols; i++) for (let j = 0; j < R; j++) { const s = .5 + (i - S.cols / 2) * w / wid, v = (S.from_ridge ? 1 - S.from_ridge / len : .5) + (j - R / 2) * h / len, ds = (w - .03) / wid, dv = (h - .03) / len, q = [mix(s, v, .11), mix(s + ds, v, .11), mix(s + ds, v + dv, .11), mix(s, v + dv, .11)]; quad('solar', ...q); const k = q.map(p => [p[0], p[1] - .025, p[2]]); quad('matt:#33383c', k[3], k[2], k[1], k[0]); } }
     }
     // the closed gable ends above the boxes
     if (g && r.walls !== false) for (const c of Object.values(boxes)) if (c.y + H > r.y - .6 && c.y + H < r.y + 1) { const w = 'steel:' + (c.color || P.shell), y = c.y + H; if (alongZ) for (const [z, f] of [[c.z + .02, 1], [c.z1 - .02, 0]]) { const q = [[c.x, y, z], [c.x1, y, z], [c.x1, hgt(c.x1, z), z], [c.x, hgt(c.x, z), z]]; f ? quad(w, q[1], q[0], q[3], q[2]) : quad(w, ...q); } if (alongZ) for (const [x, f] of [[c.x + .02, 0], [c.x1 - .02, 1]]) { const q = [[x, y, c.z], [x, y, c.z1], [x, hgt(x, 0), c.z1], [x, hgt(x, 0), c.z]]; f ? quad(w, q[1], q[0], q[3], q[2]) : quad(w, ...q); } }
@@ -316,7 +308,7 @@ function build(D, paint_) {
     grp = 'base';
   }
   function g0() { return (D.roofs || []).some(r => r.type === 'gable'); }
-  return { parts: Object.values(parts), labels, sash, ends, hinges, arms, boxes: Object.values(boxes) };
+  return { parts: Object.values(parts), labels, sash, ends, hinges, boxes: Object.values(boxes) };
 }
 if (typeof module !== 'undefined') module.exports = { build }; else root.buildHouse = build;
 })(this);
