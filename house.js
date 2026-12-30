@@ -26,14 +26,16 @@ function thinna(T, boxes, buf, box) {
     }
   };
   // one straight run: u goes along the wall from u0 to u1, d is the distance from the wall
-  const run = (u0, u1, n, at, ends) => {
-    const w = (u1 - u0) / n;
-    for (let i = 0; i < n; i++) { // the tops: separate slabs, front edge rounded, falling 6 mm to the front so that rain runs off
-      const N = T.rows || 1, f = off + W, y = H - .006, s = k => off + W * k / N, fall = d => H - .006 * (d - off) / W, a = [[s(N - 1) + (N > 1 ? J / 2 : 0), H - S], [f - B * .5, H - S], [f, H - S + B * .5], [f, y - B], [f - B * .3, y - B * .3], [f - B, y], [s(N - 1) + (N > 1 ? J / 2 : 0), fall(s(N - 1))]];
-      for (let k = 0; k < N; k++) { const p = s(k) + (k ? J / 2 : 0), q = s(k + 1) - J / 2; push(top, k === N - 1 ? a : [[p, H - S], [q, H - S], [q, fall(q)], [p, fall(p)]], u0 + i * w + J / 2, u0 + (i + 1) * w - J / 2, (d, v, u) => at(u, v, d)); }
+  const run = (joints, at0, ends, beyond) => {
+    const n = joints.length - 1, u0 = joints[0], u1 = joints[n];
+    // every top falls evenly to its front edge; a corner falls both ways as one flat slab, so its edges meet those beside it
+    const at = (u, v, d) => at0(u, v * (1 - (T.fall || 0) / H * (Math.max(0, d - off) / W + (beyond ? beyond(u) / W : 0))), d);
+    for (let i = 0; i < n; i++) { // the tops: separate slabs, front edge rounded
+      const N = T.rows || 1, f = off + W, y = H, s = k => off + W * k / N, a = [[s(N - 1) + (N > 1 ? J / 2 : 0), H - S], [f - B * .5, H - S], [f, H - S + B * .5], [f, y - B], [f - B * .3, y - B * .3], [f - B, y], [s(N - 1) + (N > 1 ? J / 2 : 0), H]];
+      for (let k = 0; k < N; k++) { const p = s(k) + (k ? J / 2 : 0), q = s(k + 1) - J / 2; push(top, k === N - 1 ? a : [[p, H - S], [q, H - S], [q, H], [p, H]], joints[i] + J / 2, joints[i + 1] - J / 2, (d, v, u) => at(u, v, d)); }
     }
     for (let i = 0; i <= n; i++) { // the legs: one under each joint, spreading at the top, so the openings have round corners
-      const first = i === 0, last = i === n, lw = first ? ends[0] : last ? ends[1] : L, a = first ? u0 : last ? u1 - lw : u0 + i * w - L / 2, b = a + lw, g = H - S, l = [], r = [];
+      const first = i === 0, last = i === n, lw = first ? ends[0] : last ? ends[1] : L, a = first ? u0 : last ? u1 - lw : joints[i] - L / 2, b = a + lw, g = H - S, l = [], r = [];
       for (let k = 0; k <= 6; k++) { const q = Math.PI / 2 * k / 6, s = R * (1 - Math.cos(q)), v = g - R + R * Math.sin(q); if (!first) l.push([a - s, v]); if (!last) r.push([b + s, v]); }
       const from = first && ends[2] || last && ends[2] ? off : off + K, rows = [[a, b, 0], ...Array.from({ length: 7 }, (_, k) => [first ? a : l[k][0], last ? b : r[k][0], l[k] ? l[k][1] : r[k][1]])];
       for (let k = 0; k + 1 < rows.length; k++) { const [p, q, v] = rows[k], [s, t, w] = rows[k + 1]; for (const [d0, d1] of T.leg_deep ? [[from, from + T.leg_deep], [off + W - I - T.leg_deep, off + W - I]] : [[from, off + W - I]]) push(low, [[p, v], [q, v], [t, w], [s, w]], d0, d1, at); }
@@ -43,11 +45,12 @@ function thinna(T, boxes, buf, box) {
   for (const c of Object.values(boxes)) {
     const west = c.x < 0, o = off + W, G = T.gravel;
     const X = d => west ? c.x - d : c.x1 + d, z0 = c.z - o, z1 = c.z1 + o;
-    run(z0, z1, T.long, (u, v, d) => [X(d), v, u], [L, L, 1]); // the long side takes both corners, which stand on full legs
+    const even = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => a + (b - a) * i / n);
+    run([z0, ...even(c.z - off, c.z1 + off, T.long - 2), z1], (u, v, d) => [X(d), v, u], [L, L, 1], u => Math.max(0, c.z - off - u, u - c.z1 - off)); // the long side takes both corners, which stand on full legs
     // the two short sides stop at the steps of the red floor
     const e0 = west ? c.x - off + J : c.x + T.steps_gap, e1 = west ? c.x1 - T.steps_gap : c.x1 + off - J, legs = west ? [T.leg_corner, L, 0] : [L, T.leg_corner, 0];
-    run(e0, e1, T.short, (u, v, d) => [u, v, c.z1 + d], legs);
-    run(e0, e1, T.short, (u, v, d) => [u, v, c.z - d], legs);
+    run(even(e0, e1, T.short), (u, v, d) => [u, v, c.z1 + d], legs);
+    run(even(e0, e1, T.short), (u, v, d) => [u, v, c.z - d], legs);
     // gravel below the seat and out past the edge of the roof
     const g = 'matt:' + G.tint, h = G.top, xo = X(G.reach), xi = X(-.3), xs = west ? c.x1 - .02 : c.x + .02;
     box(g, [Math.min(xo, xi), 0, c.z - G.reach_ends], [Math.max(xo, xi), h, c.z1 + G.reach_ends]);
@@ -226,7 +229,7 @@ function build(D, paint_) {
     else for (let i = 0; i < n; i++) alongZ ? box(m, [x0 + i * w + .003, d.y - .03, z0], [x0 + (i + 1) * w - .003, d.y, z1]) : box(m, [x0, d.y - .03, z0 + i * w + .003], [x1, d.y, z0 + (i + 1) * w - .003]);
     box('matt:#7a5a3a', [x0 + .02, d.y - (d.on_roof ? .08 : .2), z0 + .02], [x1 - .02, d.y - .032, z1 - .02]);
     if (!d.on_roof) for (let x = x0 + .2; x < x1; x += (x1 - x0 - .4) / Math.max(1, Math.round((x1 - x0) / 2.2)) - .0001) for (let z = z0 + .2; z < z1; z += (z1 - z0 - .4) / Math.max(1, Math.round((z1 - z0) / 2.2)) - .0001) box('matt:#b9b6ae', [x - .08, 0, z - .08], [x + .08, d.y - .2, z + .08]);
-    for (const s of d.steps || []) { const k = Math.ceil(d.y / .185), rise = d.y / k; for (let i = 1; i < k; i++) { const v = d.y - rise * i, g = .3 * i; if (s === 'south') box(m, [x0, v - rise, z1 + g - .3], [x1, v, z1 + g]); if (s === 'north') box(m, [x0, v - rise, z0 - g], [x1, v, z0 - g + .3]); if (s === 'west') box(m, [x0 - g, v - rise, z0], [x0 - g + .3, v, z1]); if (s === 'east') box(m, [x1 + g - .3, v - rise, z0], [x1 + g, v, z1]); } }
+    for (const s of d.steps || []) { const k = Math.ceil(d.y / .185), rise = d.y / k; for (let i = 1; i < k; i++) { const v = d.step_top ? d.step_top * (k - i) / (k - 1) : d.y - rise * i, g = .3 * i; if (s === 'south') box(m, [x0, Math.max(0, v - rise), z1 + g - .3], [x1, v, z1 + g]); if (s === 'north') box(m, [x0, Math.max(0, v - rise), z0 - g], [x1, v, z0 - g + .3]); if (s === 'west') box(m, [x0 - g, v - rise, z0], [x0 - g + .3, v, z1]); if (s === 'east') box(m, [x1 + g - .3, v - rise, z0], [x1 + g, v, z1]); } }
     for (const s of d.rail || []) { const X = s === 'north' || s === 'south', k = { north: z0, south: z1, west: x0, east: x1 }[s], [a, b] = X ? [x0, x1] : [z0, z1];
       const gaps = (d.rail_gaps || []).filter(g => Math.abs((X ? g[1] : g[0]) - k) < .5).map(g => [(X ? g[0] : g[1]) - g[2] / 2, (X ? g[0] : g[1]) + g[2] / 2, 0, 9]);
       for (const [u0, u1] of pieces(a, b, 0, 1, gaps)) { const pt = (u, v) => X ? [u, d.y + v, k] : [k, d.y + v, u], R = 'matt:' + trim; if (u1 - u0 < .1) continue; bar(R, pt(u0, 1), pt(u1, 1), .045); for (const v of [.12, .3, .48, .66, .84]) bar(R, pt(u0, v), pt(u1, v), .014); const n = Math.max(1, Math.round((u1 - u0) / 1.4)); for (let i = 0; i <= n; i++) { const u = u0 + (u1 - u0) * i / n; bar(R, pt(u, 0), pt(u, 1), .04); } } }

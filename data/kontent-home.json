@@ -81,16 +81,16 @@
   {"m":"hammock","p":[7.2,0,1.2],"r":70,"on":"ground"},{"m":"bbq","p":[-5.95,0,-3.4],"r":-90,"on":"ground"},{"m":"rain_barrel","p":[-5.95,0,-5.4],"r":-90,"on":"ground"},{"m":"planter_herbs","p":[-3.0,0,7.75],"r":0,"on":"ground"},{"m":"bench_out","p":[3.2,0,7.95],"on":"ground"} ],
  "thinna": {
   "about": "A running red oxide verandah (thinna) round both boxes, at sitting height. Metres. It does not touch the steel.",
-  "height": 0.45, "depth": 1.10, "rows": 2, "leg_deep": 0.30, "beam": 0.10, "slab": 0.10, "off": 0.05, "joint": 0.01,
+  "height": 0.45, "depth": 1.10, "fall": 0.02, "rows": 2, "leg_deep": 0.30, "beam": 0.10, "slab": 0.10, "off": 0.05, "joint": 0.01,
   "leg": 0.28, "leg_corner": 0.20, "leg_back": 0.10, "inset": 0.03, "corner": 0.10, "soft": 0.03,
   "long": 14, "short": 2, "steps_gap": 0.02,
   "tint": "#62261b", "tint_legs": "#5a2218",
   "gravel": {"tint": "#b9ae9a", "top": 0.02, "reach": 1.6, "reach_ends": 1.6},
   "cats": [
    {"pose": "walk", "p": [5.6, 0.02, 3.6], "r": 75, "tint": "#c9803f", "tint2": "#f1e3cf"},
-   {"pose": "lie", "p": [5.1, 0.45, 5.2], "r": 25, "tint": "#4b4a49", "tint2": "#e9e6e0"} ]
+   {"pose": "lie", "p": [5.1, 0.435, 5.2], "r": 25, "tint": "#4b4a49", "tint2": "#e9e6e0"} ]
  },
- "decks": [ {"rect":[-1.8,-6.946,1.8,6.946],"y":0.6,"boards":"z","finish":"polished","tint":"#6f2a1f","steps":["south","north"]} ],
+ "decks": [ {"rect":[-1.8,-6.946,1.8,6.946],"y":0.6,"boards":"z","finish":"polished","tint":"#6f2a1f","steps":["south","north"],"step_top":0.435} ],
  "roofs": [
   {"type": "gable", "rect": [-5.75, -7.6, 5.75, 7.6], "y": 2.9095, "rise": 1.8005, "high": "north", "set": "steel_galvanized", "soffit": "shiplap", "soffit_tint": "#b9d3d6", "posts": [[-1.86, -5.9, 3.346], [-1.86, -2.95, 3.346], [-1.86, 0, 3.346], [-1.86, 2.95, 3.346], [-1.86, 5.9, 3.346], [1.86, -5.9, 3.346], [1.86, -2.95, 3.346], [1.86, 0, 3.346], [1.86, 2.95, 3.346], [1.86, 5.9, 3.346]], "solar": [{"cols": 8, "rows": 2, "side": "east", "from_ridge": 2.594}, {"cols": 8, "rows": 2, "side": "west", "from_ridge": 2.594}]} ],
  "hero": {"eye":[3.0,2.0,16.4],"look":[-0.15,2.05,0.0],"fov":42}

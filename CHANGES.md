@@ -18,3 +18,4 @@ Pera starts from The Dogtrot by Brandon Hoult (`data/dogtrot.json`, unchanged). 
 - The two glass ends are sliding doors now, three glass leaves each, on rails outside the wall. The opening is 1.68 m wide, next to the breezeway, and the leaves slide fully clear of it. Drawn open; a tap shuts or opens them.
 - The roof reaches 80 cm further on both long sides and 30 cm further at both ends, at the same slope, so that it covers the verandah. Its lower edge is 2.9 m above the ground. The solar panels stay where they were.
 - The breezeway floor is 5 cm longer at each end, so that the top step is level with the verandah and joins it. The planter, garden bench, rain barrel and barbecue stand further out, and the armchair moved.
+- The verandah falls 2 cm from the wall to its front edge (45 to 43 cm) so that rain runs off; the four corner slabs fall both ways, to 41 cm at the outer corner. The top step sits at 43.5 cm to meet it.
