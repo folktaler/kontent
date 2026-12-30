@@ -27,4 +27,3 @@ Pera starts from The Dogtrot by Brandon Hoult (`data/dogtrot.json`, unchanged). 
 - The guest room opens to the verandah. Glass sliding doors like those at the other two ends, 1.68 m wide and three leaves, stand in the container's own cargo doorway; the two steel cargo doors there are taken off. Drawn open; a tap shuts or opens them.
 - In the guest room the bed now stands along the window wall with its head to the hall, and its picture hangs above it. The desk and the wardrobe moved towards the new doors, and the bedside table with its lamp stands across, by the breezeway wall. The way from the new doors to the breezeway door and the hall is at least 80 cm wide.
 - The clay jali screens are natural terracotta now, the same as the floor tiles, in place of the green glaze.
-- This is a third open end, so the airflow test made earlier no longer matches the drawing.
