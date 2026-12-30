@@ -8,8 +8,10 @@ The home starts from **The Dogtrot** by Brandon Hoult, one of the designs in [bh
 |---|---|
 | `data/kontent-home.json` | The home as it stands now |
 | `data/dogtrot.json` | The original design, unchanged |
+| `data/logo.json` | The Kontent logo painted on the wall |
 | `house.js` | Draws a design file in 3D |
 | `index.html` | The page |
+| `credits.html` | Credits and licence |
 
 It is a plain static site. To try it on a computer, run `python3 -m http.server` in this folder and open http://localhost:8000.
 
@@ -17,5 +19,8 @@ This is an idea, not a building plan. A structural engineer has to check the des
 
 ## Licence
 
-The design files, the drawing code and the page are under GPL-3.0, see `LICENSE`. Design copyright Brandon Hoult; changes are listed on the page.
-`lib/` holds three.js (MIT) and the Archivo typeface (SIL Open Font License), each with its own licence beside it. The Kontent logo (`icon.svg`) is not part of the open licence.
+The design files, the drawing code and the page are under GPL-3.0, see `LICENSE`. Design copyright Brandon Hoult. Changed since 30 December 2026 by [folktaler](https://folktaler.com); the changes are listed on the page.
+
+`lib/` holds three.js (MIT) and the Archivo and Anek Malayalam typefaces (SIL Open Font License), each with its own licence beside it.
+
+The Kontent name and logo (`icon.svg`, `data/logo.json` and the logo on the page) are not part of the open licence.

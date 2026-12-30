@@ -7,7 +7,10 @@ const LEN = { 20: 6.058, 40: 12.192 };
 const COL = { floor_oak: '#c39a6b', floor_slate: '#6d7276', floor_hex: '#d9ddd8', wood_deck: '#a87b4f', cedar_clad: '#a9683c', shiplap: '#f1ede3', plaster: '#f3eee3', steel_galvanized: '#b9bfc2', steel_painted: '#4a4a40', tile_zellige: '#a9c0bd', tile_subway: '#eef0ec', brick_white: '#e4e0d8' };
 const paint = (f, d) => (f && (f.tint || COL[f.set])) || d;
 
-function build(D) {
+// how deep the ribbed steel lies at a distance t along a wall: .012 on a raised rib, .048 in a groove
+const PITCH = .278, ribDepth = d => { const t = (d % PITCH + PITCH) % PITCH; return .012 + .036 * (t < .072 ? 0 : t < .14 ? (t - .072) / .068 : t < .208 ? 1 : 1 - (t - .208) / .07); };
+
+function build(D, paint_) {
   const parts = {}, labels = [];
   const P = D.palette, trim = P.trim || '#2b2d2e', T = P.item_tints || {};
   let grp = 'base';
@@ -68,8 +71,8 @@ function build(D) {
       // ribbed steel, cut round the holes
       for (const [u0, u1, v0, v1] of pieces(f.u[0] + .15, f.u[1] - .15, y + .15, y + H - .09, hs)) {
         if (cargo) { slab(steel, f, u0, u1, v0, v1, .02, .06); continue; }
-        const pts = [u0], pitch = .278; for (let k = Math.floor((u0 - f.u[0]) / pitch); k * pitch + f.u[0] < u1; k++) for (const o of [0, .072, .14, .208]) { const u = f.u[0] + k * pitch + o; if (u > u0 + .001 && u < u1 - .001) pts.push(u); } pts.push(u1);
-        const dep = u => { const t = ((u - f.u[0]) % pitch + pitch) % pitch; return .012 + .036 * (t < .072 ? 0 : t < .14 ? (t - .072) / .068 : t < .208 ? 1 : 1 - (t - .208) / .07); };
+        const pts = [u0], pitch = PITCH; for (let k = Math.floor((u0 - f.u[0]) / pitch); k * pitch + f.u[0] < u1; k++) for (const o of [0, .072, .14, .208]) { const u = f.u[0] + k * pitch + o; if (u > u0 + .001 && u < u1 - .001) pts.push(u); } pts.push(u1);
+        const dep = u => ribDepth(u - f.u[0]);
         for (let i = 0; i + 1 < pts.length; i++) { const a = pts[i], b = pts[i + 1], q = [f.at(a, v0, dep(a)), f.at(b, v0, dep(b)), f.at(b, v1, dep(b)), f.at(a, v1, dep(a))]; f.flip ? quad(steel, q[1], q[0], q[3], q[2]) : quad(steel, ...q); }
       }
       if (cargo) { const m = (f.u[0] + f.u[1]) / 2; slab('matt:#22252a', f, m - .008, m + .008, y + .16, y + H - .1, .012, .03); for (const u of [m - .82, m - .32, m + .32, m + .82]) slab('metal:#9aa0a3', f, u - .017, u + .017, y + .1, y + H - .08, -.03, .01); for (const u of [m - .32, m + .32]) slab('metal:#9aa0a3', f, u - .22, u + .22, y + 1.15, y + 1.2, -.035, 0); }
@@ -85,6 +88,22 @@ function build(D) {
     box('matt:' + paint(P.ceiling, '#f5f1e8'), [c.x + IN, y + CEIL, c.z + IN], [c.x1 - IN, y + CEIL + .03, c.z1 - IN]);
     box(steel, [c.x + .08, y + H - .05, c.z + .08], [c.x1 - .08, y + H - .02, c.z1 - .08]);
     grp = 'base';
+  }
+
+  // a logo painted on a ribbed wall: it follows the ribs, and its upright strokes stand on them
+  if (paint_) {
+    const L = paint_, c = boxes[L.container], f = face(c, L.side), left = L.side === 'west' || L.side === 'south', wide = Math.max(...L.shapes.flatMap(s => s.pts.map(p => p[0])));
+    // the middle of the first stroke (200 units wide) stands on the middle of a rib
+    const at0 = f.u[0] + L.rib * PITCH + .036 - 100 * L.unit;
+    const U = x => left ? at0 + x * L.unit : at0 + (wide - x) * L.unit, V = y => c.y + L.bottom + (800 - y) * L.unit - .45;
+    for (const s of L.shapes) {
+      const p = s.pts.map(([x, y]) => [U(x), V(y)]), a = Math.min(...p.map(q => q[0])), b = Math.max(...p.map(q => q[0])), cut = [a, b, ...p.map(q => q[0])];
+      for (let k = Math.floor((a - f.u[0]) / PITCH); k * PITCH + f.u[0] < b; k++) for (const o of [0, .072, .14, .208]) { const u = f.u[0] + k * PITCH + o; if (u > a && u < b) cut.push(u); }
+      const us = [...new Set(cut)].sort((m, n) => m - n), m = 'paint:' + (s.fill === 'letter' ? L.letter : s.fill);
+      // top and bottom of the shape at u, seen from the strip that lies towards n
+      const span = (u, n) => { const e = u + (n - u) * 1e-5, v = []; p.forEach((q, i) => { const w = p[(i + 1) % p.length]; if ((q[0] - e) * (w[0] - e) < 0) v.push(q[1] + (w[1] - q[1]) * (e - q[0]) / (w[0] - q[0])); }); return [Math.min(...v), Math.max(...v)]; };
+      for (let i = 0; i + 1 < us.length; i++) { const x = us[i], y = us[i + 1]; if (y - x < 1e-6) continue; const [l0, h0] = span(x, y), [l1, h1] = span(y, x), d0 = ribDepth(x - f.u[0]) - .005, d1 = ribDepth(y - f.u[0]) - .005; const q = [f.at(x, l0, d0), f.at(y, l1, d1), f.at(y, h1, d1), f.at(x, h0, d0)]; f.flip ? quad(m, q[1], q[0], q[3], q[2]) : quad(m, ...q); }
+    }
   }
 
   // windows and doors in an outside wall
