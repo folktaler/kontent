@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kontent home in 3D</title>
-<meta name="description" content="A home made from two shipping containers, in 3D. Turn it around, lift the roof and watch it change.">
-<meta property="og:title" content="Kontent home in 3D"><meta property="og:description" content="A home made from two shipping containers, in 3D. Turn it around, lift the roof and watch it change."><meta property="og:type" content="website"><meta property="og:url" content="https://kontent.cc/"><meta property="og:image" content="https://kontent.cc/preview.jpg"><meta name="theme-color" content="#b9d6df">
+<title>Pera പെര, a Kontent home in 3D</title>
+<meta name="description" content="Pera, a home made from two shipping containers, in 3D. Turn it around, lift the roof and watch it change.">
+<meta property="og:title" content="Pera പെര, a Kontent home in 3D"><meta property="og:description" content="Pera, a home made from two shipping containers, in 3D. Turn it around, lift the roof and watch it change."><meta property="og:type" content="website"><meta property="og:url" content="https://kontent.cc/"><meta property="og:image" content="https://kontent.cc/preview.jpg"><meta name="theme-color" content="#b9d6df">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
 @font-face{font-family:Archivo;src:url(lib/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
@@ -14,7 +14,7 @@ header{background:var(--g);padding:17px max(16px,calc(50vw - 620px))}header svg{
 canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
 .top{position:absolute;inset:0 0 auto;padding:18px max(16px,calc(50vw - 620px));pointer-events:none}
 h1{margin:0;font-size:clamp(30px,5vw,48px);line-height:1.02;font-weight:750;font-stretch:88%;letter-spacing:-.01em}#stage.in h1,#stage.in .top p{width:fit-content;background:#fffffff0;padding:4px 10px;border-radius:8px}[hidden]{display:none!important}#stage.flat .bar{display:none}#stage.flat{background:url(preview.jpg) center/cover}#stage.flat .top{display:none}#stage.flat #msg{inset:auto 16px 20px;background:#fffffff0;border-radius:8px;padding:8px}
-h1 [lang=ml]{font-family:'Anek Malayalam','Noto Sans Malayalam','Malayalam MN',sans-serif;font-stretch:100%;font-weight:700;margin-left:.3em;letter-spacing:0}
+dt{font-family:Archivo,'Anek Malayalam','Noto Sans Malayalam',sans-serif}h1 [lang=ml]{font-family:'Anek Malayalam','Noto Sans Malayalam','Malayalam MN',sans-serif;font-stretch:100%;font-weight:700;margin-left:.3em;letter-spacing:0}
 .top p{margin:6px 0 0;max-width:42ch}
 .bar{position:absolute;inset:auto 0 0;padding:12px max(12px,calc(50vw - 620px)) 14px;display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;pointer-events:none}
 .seg{display:flex;background:var(--paper);border-radius:12px;padding:3px;pointer-events:auto;box-shadow:0 2px 14px #14231d2e}
@@ -29,7 +29,7 @@ footer{padding:0 max(16px,calc(50vw - 620px)) 30px;font-size:13px;line-height:1.
 </style></head><body>
 <header><svg viewBox="0 0 6200 800" role="img" aria-label="Kontent"><path d="M0 0L200 0L200 800L0 800ZM499 0L800 0L200 533.3L200 265.7ZM200 534.3L200 266.7L800 800L499 800ZM1800 0L2000 0L2000 800L1800 800ZM2400 0L2600 0L2600 800L2400 800ZM2000 0L2400 485.5L2400 800L2000 314.5ZM2700 0L3500 0L3500 160L2700 160ZM3000 160L3200 160L3200 800L3000 800ZM3600 0L3800 0L3800 800L3600 800ZM3800 0L4400 0L4400 160L3800 160ZM3800 320L4300 320L4300 480L3800 480ZM3800 640L4400 640L4400 800L3800 800ZM4500 0L4700 0L4700 800L4500 800ZM5100 0L5300 0L5300 800L5100 800ZM4700 0L5100 485.5L5100 800L4700 314.5ZM5400 0L6200 0L6200 160L5400 160ZM5700 160L5900 160L5900 800L5700 800Z" fill="#ffffff"/><path d="M900 0L1100 0L1100 800L900 800ZM1500 0L1700 0L1700 800L1500 800ZM1100 0L1500 0L1500 160L1100 160ZM1100 640L1500 640L1500 800L1100 800Z" fill="#ffffff"/><path d="M1100 160L1500 160L1500 640L1100 640Z" fill="#e8952b"/><path d="M1100 160L1500 160L1100 640Z" fill="#f6bd3a"/></svg></header>
 <div id="stage"><canvas id="c" aria-label="3D model of the container home. Drag to turn, pinch or scroll to zoom."></canvas><div id="labels"></div>
-<div class="top"><h1 id="name">The Dogtrot</h1><p id="tag">Two 40 ft containers, one roof, and a breezeway between them.</p></div><div id="msg">Loading the home…</div>
+<div class="top"><h1 id="name">Pera<span lang="ml">പെര</span></h1><p id="tag">Two 40 ft containers, one roof, and a breezeway between them.</p></div><div id="msg">Loading the home…</div>
 <div class="bar"><div class="seg" id="ver" role="group" aria-label="Version"></div><div class="seg" id="view" role="group" aria-label="View"></div></div></div>
 <main>
 <section><h2>Changes so far</h2><dl id="edits"><div><dd>None yet. This is The Dogtrot as its maker drew it.</dd></div></dl></section>
@@ -41,9 +41,10 @@ footer{padding:0 max(16px,calc(50vw - 620px)) 30px;font-size:13px;line-height:1.
 <script>(() => {
 const $ = i => document.getElementById(i);
 // Each edit the owner asks for: what they said, and what changed. The home itself is kontent-home.json; dogtrot.json stays as its maker drew it.
-const EDITS = [['Our logo on the site and on the home', 'Kontent is painted on the long outer wall, under the windows, in the green of the logo. The walls stay white. 30 December 2026.']];
+const EDITS = [['The home is called Pera, പെര', 'Home, in spoken Malayalam. The design it started from is The Dogtrot. 30 December 2026.'], ['Our logo on the site and on the home', 'Kontent is painted on the long outer wall, under the windows, in the green of the logo. The walls stay white. 30 December 2026.']];
 // The name of our version: in English, then in Malayalam. The original keeps its maker's name.
-const NAME = ['The Dogtrot', ''];
+const NAME = ['Pera', 'പെര'];
+if (EDITS.length) { $('edits').textContent = ''; for (const [said, did] of EDITS) { const d = document.createElement('div'), a = document.createElement('dt'), b = document.createElement('dd'); a.textContent = said; b.textContent = did; d.append(a, b); $('edits').append(d); } }
 const PORCH = [[-.55, 2.15, 9.4], [.1, 1.75, 0]];
 const S = { ver: 'now', view: 'out' };
 THREE.ColorManagement.legacyMode = false;
@@ -79,7 +80,6 @@ function draw() {
   const [en, ml] = S.ver === 'made' ? ['The Dogtrot'] : NAME; $('name').textContent = en; if (ml) { const e = document.createElement('span'); e.lang = 'ml'; e.textContent = ml; $('name').append(e); }
   seg('ver', EDITS.length ? [['now', 'Our version'], ['made', 'Original']] : [], load);
   seg('view', [['out', 'Outside'], ['top', 'Roof off'], ['in', 'In the breezeway']], () => { roof(); look(); });
-  if (EDITS.length) { $('edits').textContent = ''; for (const [said, did] of EDITS) { const d = document.createElement('div'), a = document.createElement('dt'), b = document.createElement('dd'); a.textContent = said; b.textContent = did; d.append(a, b); $('edits').append(d); } }
 }
 function size() { const w = stage.clientWidth, h = stage.clientHeight; R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
 const p = new THREE.Vector3(); let lastA = 0;

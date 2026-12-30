@@ -1,5 +1,5 @@
 {
- "id": "c2-40-dogtrot", "name": "The Dogtrot", "tagline": "Two 40 ft boxes, one roof and a breezeway between",
+ "id": "c2-40-dogtrot", "name": "Pera", "name_ml": "പെര", "based_on": "The Dogtrot by Brandon Hoult. Changed by folktaler since 30 December 2026.", "tagline": "Two 40 ft boxes, one roof and a breezeway between",
  "description": "Living, kitchen and dining fill one box, two bedrooms and the bathroom the other, and the covered breezeway between them is the biggest room of the house. You step out of bed or up from the table straight onto the porch, and in summer the passage draws a breeze through both sides. A powder room and laundry on the kitchen side save crossing over in the rain. The gable makes the breezeway, so there is no patio on top of it; sixteen solar panels lie on its east side.",
  "sleeps": 4, "order": 210, "palette": { "shell": "#e4e0d3", "trim": "#27302f", "wall": {"set":"shiplap","tint":"#f0ece2"}, "floor": {"set":"floor_oak"}, "ceiling": {"set":"shiplap","tint":"#f3f0e8"},
   "item_tints": {"closet_": {"a": "#f0ece2", "c": "#a98b52"}, "pantry_": {"a": "#8fa8ab", "c": "#a98b52"}, "shoe_cabinet": {"a": "#8fa8ab"}, 
