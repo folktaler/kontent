@@ -26,35 +26,35 @@ function thinna(T, boxes, buf, box) {
     }
   };
   // one straight run: u goes along the wall from u0 to u1, d is the distance from the wall
-  const run = (joints, at0, ends, beyond) => {
+  const run = (joints, at0, ends, beyond, D = W, N = T.rows || 1) => { // D: how deep this run is, N: rows of tops
     const n = joints.length - 1, u0 = joints[0], u1 = joints[n];
     // every top falls evenly to its front edge; a corner falls both ways as one flat slab, so its edges meet those beside it
     const at = (u, v, d) => at0(u, v * (1 - (T.fall || 0) / H * (Math.max(0, d - off) / W + (beyond ? beyond(u) / W : 0))), d);
     for (let i = 0; i < n; i++) { // the tops: separate slabs, front edge rounded
-      const N = T.rows || 1, f = off + W, y = H, s = k => off + W * k / N, a = [[s(N - 1) + (N > 1 ? J / 2 : 0), H - S], [f - B * .5, H - S], [f, H - S + B * .5], [f, y - B], [f - B * .3, y - B * .3], [f - B, y], [s(N - 1) + (N > 1 ? J / 2 : 0), H]];
+      const f = off + D, y = H, s = k => off + D * k / N, a = [[s(N - 1) + (N > 1 ? J / 2 : 0), H - S], [f - B * .5, H - S], [f, H - S + B * .5], [f, y - B], [f - B * .3, y - B * .3], [f - B, y], [s(N - 1) + (N > 1 ? J / 2 : 0), H]];
       for (let k = 0; k < N; k++) { const p = s(k) + (k ? J / 2 : 0), q = s(k + 1) - J / 2; push(top, k === N - 1 ? a : [[p, H - S], [q, H - S], [q, H], [p, H]], joints[i] + J / 2, joints[i + 1] - J / 2, (d, v, u) => at(u, v, d)); }
     }
     for (let i = 0; i <= n; i++) { // the legs: one under each joint, spreading at the top, so the openings have round corners
       const first = i === 0, last = i === n, lw = first ? ends[0] : last ? ends[1] : L, a = first ? u0 : last ? u1 - lw : joints[i] - L / 2, b = a + lw, g = H - S, l = [], r = [];
       for (let k = 0; k <= 6; k++) { const q = Math.PI / 2 * k / 6, s = R * (1 - Math.cos(q)), v = g - R + R * Math.sin(q); if (!first) l.push([a - s, v]); if (!last) r.push([b + s, v]); }
       const from = first && ends[2] || last && ends[2] ? off : off + K, rows = [[a, b, 0], ...Array.from({ length: 7 }, (_, k) => [first ? a : l[k][0], last ? b : r[k][0], l[k] ? l[k][1] : r[k][1]])];
-      for (let k = 0; k + 1 < rows.length; k++) { const [p, q, v] = rows[k], [s, t, w] = rows[k + 1]; for (const [d0, d1] of T.leg_deep ? [[from, from + T.leg_deep], [off + W - I - T.leg_deep, off + W - I]] : [[from, off + W - I]]) push(low, [[p, v], [q, v], [t, w], [s, w]], d0, d1, at); }
-      if (T.leg_deep) push(low, [[a, g - T.beam], [b, g - T.beam], [b, g], [a, g]], from + T.leg_deep, off + W - I - T.leg_deep, at); // the beam between them: under it cats walk along the house
+      for (let k = 0; k + 1 < rows.length; k++) { const [p, q, v] = rows[k], [s, t, w] = rows[k + 1]; for (const [d0, d1] of T.leg_deep ? [[from, from + T.leg_deep], ...(D > 1.5 ? [[off + D / 2 - T.leg_deep / 2, off + D / 2 + T.leg_deep / 2]] : []), [off + D - I - T.leg_deep, off + D - I]] : [[from, off + D - I]]) push(low, [[p, v], [q, v], [t, w], [s, w]], d0, d1, at); }
+      if (T.leg_deep) push(low, [[a, g - T.beam], [b, g - T.beam], [b, g], [a, g]], from + T.leg_deep, off + D - I - T.leg_deep, at); // the beam between them: under it cats walk along the house
     }
   };
   for (const c of Object.values(boxes)) {
-    const west = c.x < 0, o = off + W, G = T.gravel;
-    const X = d => west ? c.x - d : c.x1 + d, z0 = c.z - o, z1 = c.z1 + o;
+    const west = c.x < 0, o = off + W, G = T.gravel, B2 = (T.balcony || {}).c === c.id ? T.balcony : null, far = B2 ? B2.depth : W; // a balcony: the south end of one box, deeper than the rest
+    const X = d => west ? c.x - d : c.x1 + d, z0 = c.z - o, z1 = c.z1 + off + far;
     const even = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => a + (b - a) * i / n);
-    run([z0, ...even(c.z - off, c.z1 + off, T.long - 2), z1], (u, v, d) => [X(d), v, u], [L, L, 1], u => Math.max(0, c.z - off - u, u - c.z1 - off)); // the long side takes both corners, which stand on full legs
+    run([z0, ...even(c.z - off, c.z1 + off, T.long - 2), ...(B2 ? even(c.z1 + off, z1, B2.corner).slice(1) : [z1])], (u, v, d) => [X(d), v, u], [L, L, 1], u => Math.max(0, c.z - off - u, u - c.z1 - off)); // the long side takes both corners, which stand on full legs
     // the two short sides stop at the steps of the red floor
     const e0 = west ? c.x - off + J : c.x + T.steps_gap, e1 = west ? c.x1 - T.steps_gap : c.x1 + off - J, legs = west ? [T.leg_corner, L, 0] : [L, T.leg_corner, 0];
-    run(even(e0, e1, T.short), (u, v, d) => [u, v, c.z1 + d], legs);
+    run(even(e0, e1, T.short), (u, v, d) => [u, v, c.z1 + d], legs, null, far, B2 ? B2.rows : T.rows);
     run(even(e0, e1, T.short), (u, v, d) => [u, v, c.z - d], legs);
     // gravel below the seat and out past the edge of the roof
     const g = 'matt:' + G.tint, h = G.top, xo = X(G.reach), xi = X(-.3), xs = west ? c.x1 - .02 : c.x + .02;
-    box(g, [Math.min(xo, xi), 0, c.z - G.reach_ends], [Math.max(xo, xi), h, c.z1 + G.reach_ends]);
-    for (const [a, b] of [[c.z - G.reach_ends, c.z + .3], [c.z1 - .3, c.z1 + G.reach_ends]]) box(g, [Math.min(xs, xi), 0, a], [Math.max(xs, xi), h, b]);
+    box(g, [Math.min(xo, xi), 0, c.z - G.reach_ends], [Math.max(xo, xi), h, c.z1 + G.reach_ends + far - W]);
+    for (const [a, b] of [[c.z - G.reach_ends, c.z + .3], [c.z1 - .3, c.z1 + G.reach_ends + far - W]]) box(g, [Math.min(xs, xi), 0, a], [Math.max(xs, xi), h, b]);
   }
   // cats: round shapes, for scale
   for (const k of T.cats || []) {
@@ -247,7 +247,7 @@ function build(D, paint_) {
       const mix = (s, v, o) => { const p = i => (1 - v) * ((1 - s) * A[i] + s * B[i]) + v * ((1 - s) * E[i] + s * C[i]); return [p(0), p(1) + o, p(2)]; };
       const wid = Math.hypot(B[0] - A[0], B[2] - A[2]), len = Math.hypot(...E.map((v, i) => v - A[i]));
       if (g) for (let i = 0; i <= Math.round(wid / .45); i++) { const s = i / Math.round(wid / .45); bar(m, mix(s, 0, .015), mix(s, 1, .015), .03); }
-      for (const S of r.solar || []) if ((S.side || planes[0][4]) === side) { const R = S.rows || 1, w = 1.15, h = Math.min(1.74, len / R - .1); for (let i = 0; i < S.cols; i++) for (let j = 0; j < R; j++) { const s = .5 + (i - S.cols / 2) * w / wid, v = (S.from_ridge ? 1 - S.from_ridge / len : .5) + (j - R / 2) * h / len, ds = (w - .03) / wid, dv = (h - .03) / len, q = [mix(s, v, .11), mix(s + ds, v, .11), mix(s + ds, v + dv, .11), mix(s, v + dv, .11)]; quad('solar', ...q); const k = q.map(p => [p[0], p[1] - .025, p[2]]); quad('matt:#33383c', k[3], k[2], k[1], k[0]); } }
+      for (const S of r.solar || []) if ((S.side || planes[0][4]) === side) { const R = S.rows || 1, w = 1.15, h = Math.min(1.74, len / R - .1); for (let i = 0; i < S.cols; i++) for (let j = 0; j < R; j++) { const s = (S.z === undefined ? .5 : (S.z - A[2]) / (B[2] - A[2])) + (i - S.cols / 2) * w / wid, v = (S.from_ridge ? 1 - S.from_ridge / len : .5) + (j - R / 2) * h / len, ds = (w - .03) / wid, dv = (h - .03) / len, q = [mix(s, v, .11), mix(s + ds, v, .11), mix(s + ds, v + dv, .11), mix(s, v + dv, .11)]; quad('solar', ...q); const k = q.map(p => [p[0], p[1] - .025, p[2]]); quad('matt:#33383c', k[3], k[2], k[1], k[0]); } }
     }
     // the closed gable ends above the boxes
     if (g && r.walls !== false) for (const c of Object.values(boxes)) if (c.y + H > r.y - .6 && c.y + H < r.y + 1) { const w = 'steel:' + (c.color || P.shell), y = c.y + H; if (alongZ) for (const [z, f] of [[c.z + .02, 1], [c.z1 - .02, 0]]) { const q = [[c.x, y, z], [c.x1, y, z], [c.x1, hgt(c.x1, z), z], [c.x, hgt(c.x, z), z]]; f ? quad(w, q[1], q[0], q[3], q[2]) : quad(w, ...q); } if (alongZ) for (const [x, f] of [[c.x + .02, 0], [c.x1 - .02, 1]]) { const q = [[x, y, c.z], [x, y, c.z1], [x, hgt(x, 0), c.z1], [x, hgt(x, 0), c.z]]; f ? quad(w, q[1], q[0], q[3], q[2]) : quad(w, ...q); } }

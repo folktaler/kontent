@@ -77,18 +77,19 @@
   {"m":"sofa_out_200","p":[1.36,0,2.2],"r":-90},{"m":"coffee_table_out","p":[0.35,0,2.2],"r":90},{"m":"lounge_chair_out","p":[-1.28,0,4.55],"r":75},{"m":"side_table_b","p":[-1.5,0,3.85]},{"m":"string_lights_4m","p":[0,2.6,3.6],"s":[0.88,1.0,1.0],"on":"porch"},{"m":"string_lights_4m","p":[0,2.6,0.7],"s":[0.88,1.0,1.0],"on":"porch"},{"m":"string_lights_4m","p":[0,2.6,-2.0],"s":[0.88,1.0,1.0],"on":"porch"},{"m":"string_lights_4m","p":[0,2.6,-4.8],"s":[0.88,1.0,1.0],"on":"porch"},
   {"m":"dining_set_out","p":[-0.2,0,-2.0]},{"m":"adirondack","p":[1.1,0,-5.15],"r":-115},{"m":"adirondack","p":[1.1,0,-6.3],"r":-65},
   {"m":"doormat","p":[-1.5,0,-0.27],"r":90},{"m":"doormat","p":[1.5,0,0.65],"r":-90},{"m":"lantern_floor","p":[0.35,0.36,2.3],"on":"porch"},{"m":"light_wall_out","p":[-1.8,1.75,0.45],"r":90,"on":"porch"},{"m":"light_wall_out","p":[1.8,1.75,-0.1],"r":-90,"on":"porch"},{"m":"light_wall_out","p":[-1.8,1.75,-3.9],"r":90,"on":"porch"},{"m":"light_wall_out","p":[1.8,1.75,-4.3],"r":-90,"on":"porch"},
-  {"m":"hammock","p":[7.2,0,1.2],"r":70,"on":"ground"},{"m":"bbq","p":[-5.95,0,-3.4],"r":-90,"on":"ground"},{"m":"rain_barrel","p":[-5.95,0,-5.4],"r":-90,"on":"ground"},{"m":"bench_out","p":[3.2,0,7.95],"on":"ground"} ],
+  {"m":"hammock","p":[7.2,0,1.2],"r":70,"on":"ground"},{"m":"bbq","p":[-5.95,0,-3.4],"r":-90,"on":"ground"},{"m":"rain_barrel","p":[-5.95,0,-5.4],"r":-90,"on":"ground"},{"m":"bench_out","p":[3.2,0,7.95],"on":"ground"},
+  {"m":"lounge_chair_out","p":[-4.95,0.418,7.53],"r":85,"on":"ground"},{"m":"side_table_b","p":[-4.0,0.418,7.56],"on":"ground"},{"m":"lounge_chair_out","p":[-3.05,0.418,7.53],"r":-85,"on":"ground"} ],
  "thinna": {
   "about": "A running red oxide verandah (thinna) round both boxes, at sitting height. Metres. It does not touch the steel.",
   "height": 0.45, "depth": 1.10, "fall": 0.02, "rows": 2, "leg_deep": 0.30, "beam": 0.10, "slab": 0.10, "off": 0.05, "joint": 0.01,
   "leg": 0.28, "leg_corner": 0.20, "leg_back": 0.10, "inset": 0.03, "corner": 0.10, "soft": 0.03,
-  "long": 14, "short": 2, "steps_gap": 0.02,
+  "long": 14, "short": 2, "balcony": {"c": "A", "depth": 1.80, "rows": 3, "corner": 2}, "steps_gap": 0.02,
   "tint": "#62261b", "tint_legs": "#5a2218",
   "gravel": {"tint": "#b9ae9a", "top": 0.02, "reach": 1.6, "reach_ends": 1.6}
  },
  "decks": [ {"rect":[-1.8,-6.946,1.8,6.946],"y":0.6,"boards":"z","finish":"polished","tint":"#6f2a1f","steps":["south","north"],"step_top":0.435} ],
  "roofs": [
-  {"type": "gable", "rect": [-5.75, -7.6, 5.75, 7.6], "y": 2.9095, "rise": 1.8005, "high": "north", "set": "steel_galvanized", "soffit": "shiplap", "soffit_tint": "#b9d3d6", "posts": [[-1.86, -5.9, 3.346], [-1.86, -2.95, 3.346], [-1.86, 0, 3.346], [-1.86, 2.95, 3.346], [-1.86, 5.9, 3.346], [1.86, -5.9, 3.346], [1.86, -2.95, 3.346], [1.86, 0, 3.346], [1.86, 2.95, 3.346], [1.86, 5.9, 3.346]], "solar": [{"cols": 8, "rows": 2, "side": "east", "from_ridge": 2.594}, {"cols": 8, "rows": 2, "side": "west", "from_ridge": 2.594}]} ],
+  {"type": "gable", "rect": [-5.75, -7.6, 5.75, 8.3], "y": 2.9095, "rise": 1.8005, "high": "north", "set": "steel_galvanized", "soffit": "shiplap", "soffit_tint": "#b9d3d6", "posts": [[-1.86, -5.9, 3.346], [-1.86, -2.95, 3.346], [-1.86, 0, 3.346], [-1.86, 2.95, 3.346], [-1.86, 5.9, 3.346], [1.86, -5.9, 3.346], [1.86, -2.95, 3.346], [1.86, 0, 3.346], [1.86, 2.95, 3.346], [1.86, 5.9, 3.346]], "solar": [{"cols": 8, "rows": 2, "side": "east", "z": 0, "from_ridge": 2.594}, {"cols": 8, "rows": 2, "side": "west", "z": 0, "from_ridge": 2.594}]} ],
  "set_aside": {
   "about": "Taken out for now, not drawn. To bring them back, move the plants into items and the cats into thinna.cats.",
   "plants": [
@@ -98,7 +99,7 @@
    {"m":"plant_small_a","p":[3.95,0.74,-2.65]},
    {"m":"plant_tall_a","p":[-1.4,0,6.3]},
    {"m":"pots_group","p":[1.2,0,6.2],"r":-60},
-   {"m":"planter_herbs","p":[-3.0,0,7.75],"r":0,"on":"ground"} ],
+   {"m":"planter_herbs","p":[-3.0,0,8.6],"r":0,"on":"ground"} ],
   "cats": [
    {"pose": "walk", "p": [5.6, 0.02, 3.6], "r": 75, "tint": "#c9803f", "tint2": "#f1e3cf"},
    {"pose": "lie", "p": [5.1, 0.435, 5.2], "r": 25, "tint": "#4b4a49", "tint2": "#e9e6e0"} ]
