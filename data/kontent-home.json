@@ -1,7 +1,7 @@
 {
  "id": "c2-40-dogtrot", "name": "Pera", "name_ml": "പെര", "based_on": "The Dogtrot by Brandon Hoult. Changed by folktaler since 30 December 2026.", "tagline": "Two 40 ft boxes, one roof and a breezeway between",
  "description": "Living, kitchen and dining fill one box, two bedrooms and the bathroom the other, and the covered breezeway between them is the biggest room of the house. You step out of bed or up from the table straight onto the porch, and in summer the passage draws a breeze through both sides. A powder room and laundry on the kitchen side save crossing over in the rain. The gable makes the breezeway, so there is no patio on top of it; sixteen solar panels lie on its east side.",
- "sleeps": 4, "order": 210, "palette": { "shell": "#e4e0d3", "trim": "#27302f", "wall": {"set":"shiplap","tint":"#f0ece2"}, "floor": {"set":"floor_oak"}, "ceiling": {"set":"shiplap","tint":"#f3f0e8"},
+ "sleeps": 4, "order": 210, "palette": { "shell": "#e4e0d3", "trim": "#27302f", "wall": {"set":"shiplap","tint":"#f0ece2"}, "floor": {"set": "terracotta", "tint": "#934a31"}, "ceiling": {"set":"shiplap","tint":"#f3f0e8"},
   "item_tints": {"closet_": {"a": "#f0ece2", "c": "#a98b52"}, "pantry_": {"a": "#8fa8ab", "c": "#a98b52"}, "shoe_cabinet": {"a": "#8fa8ab"}, 
    "k_": {"a":"#8fa8ab","b":"#efece4","c":"#a98b52"}, "sofa_out": {"b":"#7f9fa5","c":"#e9e3d5"}, "sofa_": {"a":"#d8cfbd","b":"#7f9fa5","c":"#b99a6b"}, "armchair_": {"a":"#7a5a3e","b":"#7a5a3e","c":"#d8cfbd"},
    "rug_1": {"a":"#cfd3c8","b":"#8fa8ab"}, "rug_2": {"a":"#cfd3c8","b":"#8fa8ab"}, "rug_runner": {"a":"#cfd3c8","b":"#8fa8ab"}, "bed_": {"a":"#ebe6da","b":"#f6f3ec","c":"#7f9fa5"}, "cushion_": {"a":"#7f9fa5","b":"#e9e3d5","c":"#b99a6b"}, "vanity_": {"a":"#8fa8ab"}, "wardrobe_": {"a":"#f0ece2","c":"#a98b52"}, "curtain_": {"a":"#f0ece2"},
@@ -80,14 +80,19 @@
   {"m":"hammock","p":[7.2,0,1.2],"r":70,"on":"ground"},{"m":"bbq","p":[-5.95,0,-3.4],"r":-90,"on":"ground"},{"m":"rain_barrel","p":[-5.95,0,-5.4],"r":-90,"on":"ground"},{"m":"bench_out","p":[3.2,0,7.95],"on":"ground"},
   {"m":"lounge_chair_out","p":[-4.95,0.418,7.53],"r":85,"on":"ground"},{"m":"side_table_b","p":[-4.0,0.418,7.56],"on":"ground"},{"m":"lounge_chair_out","p":[-3.05,0.418,7.53],"r":-85,"on":"ground"} ],
  "thinna": {
-  "about": "A running red oxide verandah (thinna) round both boxes, at sitting height. Metres. It does not touch the steel.",
+  "about": "A running verandah (thinna) round both boxes, at sitting height, laid with clay tiles. Metres. It does not touch the steel.",
   "height": 0.45, "depth": 1.10, "fall": 0.02, "rows": 2, "leg_deep": 0.30, "beam": 0.10, "slab": 0.10, "off": 0.05, "joint": 0.01,
   "leg": 0.28, "leg_corner": 0.20, "leg_back": 0.10, "inset": 0.03, "corner": 0.10, "soft": 0.03,
   "long": 14, "short": 2, "balcony": {"c": "A", "depth": 1.80, "rows": 3, "corner": 2}, "steps_gap": 0.02,
-  "tint": "#62261b", "tint_legs": "#5a2218",
+  "tiles": true, "tint": "#934a31", "tint_legs": "#6f3824",
   "gravel": {"tint": "#b9ae9a", "top": 0.02, "reach": 1.6, "reach_ends": 1.6}
  },
- "decks": [ {"rect":[-1.8,-6.946,1.8,6.946],"y":0.6,"boards":"z","finish":"polished","tint":"#6f2a1f","steps":["south","north"],"step_top":0.435} ],
+ "jali": {
+  "about": "Clay jali screens that shade the two bedroom windows from the afternoon sun. For natural clay in place of green glaze: tint #934a31, glazed false.",
+  "tint": "#154637", "glazed": true, "block": 0.20, "bar": 0.02, "deep": 0.08, "bottom": 0.56, "rows": 11, "post": 0.06,
+  "screens": [ {"x": 5.44, "span": [3.4, 6.2]}, {"x": 5.44, "span": [-4.2, -2.4]} ]
+ },
+ "decks": [ {"rect":[-1.8,-6.946,1.8,6.946],"y":0.6,"boards":"z","finish":"tiles","tint":"#934a31","steps":["south","north"],"step_top":0.435} ],
  "roofs": [
   {"type": "gable", "rect": [-5.75, -7.6, 5.75, 8.3], "y": 2.9095, "rise": 1.8005, "high": "north", "set": "steel_galvanized", "soffit": "shiplap", "soffit_tint": "#b9d3d6", "posts": [[-1.86, -5.9, 3.346], [-1.86, -2.95, 3.346], [-1.86, 0, 3.346], [-1.86, 2.95, 3.346], [-1.86, 5.9, 3.346], [1.86, -5.9, 3.346], [1.86, -2.95, 3.346], [1.86, 0, 3.346], [1.86, 2.95, 3.346], [1.86, 5.9, 3.346]], "solar": [{"cols": 8, "rows": 2, "side": "east", "z": 0, "from_ridge": 2.594}, {"cols": 8, "rows": 2, "side": "west", "z": 0, "from_ridge": 2.594}]} ],
  "set_aside": {

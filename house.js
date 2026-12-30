@@ -7,6 +7,9 @@ const LEN = { 20: 6.058, 40: 12.192 };
 const COL = { floor_oak: '#c39a6b', floor_slate: '#6d7276', floor_hex: '#d9ddd8', wood_deck: '#a87b4f', cedar_clad: '#a9683c', shiplap: '#f1ede3', plaster: '#f3eee3', steel_galvanized: '#b9bfc2', steel_painted: '#4a4a40', tile_zellige: '#a9c0bd', tile_subway: '#eef0ec', brick_white: '#e4e0d8' };
 const paint = (f, d) => (f && (f.tint || COL[f.set])) || d;
 
+// clay floor tiles: 'tile:colour:width:length:x:z', the size of one tile and where the pattern starts, so whole tiles fit between the edges
+const TILE = .28, TILES = 4, tiled = (c, x0, z0, x1, z1, wx, wz) => { const a = (x1 - x0) / Math.max(1, Math.round((x1 - x0) / (wx || TILE))), b = (z1 - z0) / Math.max(1, Math.round((z1 - z0) / (wz || wx || TILE))), o = (v, t) => (((v % (t * TILES)) + t * TILES + 1e-4) % (t * TILES)).toFixed(3); return ['tile', c, a.toFixed(4), b.toFixed(4), o(x0, a), o(z0, b)].join(':'); };
+
 // how deep the ribbed steel lies at a distance t along a wall: .012 on a raised rib, .048 in a groove
 const PITCH = .278, ribDepth = d => { const t = (d % PITCH + PITCH) % PITCH; return .012 + .036 * (t < .072 ? 0 : t < .14 ? (t - .072) / .068 : t < .208 ? 1 : 1 - (t - .208) / .07); };
 
@@ -29,10 +32,11 @@ function thinna(T, boxes, buf, box) {
   const run = (joints, at0, ends, beyond, D = W, N = T.rows || 1) => { // D: how deep this run is, N: rows of tops
     const n = joints.length - 1, u0 = joints[0], u1 = joints[n];
     // every top falls evenly to its front edge; a corner falls both ways as one flat slab, so its edges meet those beside it
+    const clay = (a, b, c, d) => { if (!T.tiles) return top; const p = at0(a, H, c), q = at0(b, H, d); return tiled(T.tint, Math.min(p[0], q[0]), Math.min(p[2], q[2]), Math.max(p[0], q[0]), Math.max(p[2], q[2])); };
     const at = (u, v, d) => at0(u, v * (1 - (T.fall || 0) / H * (Math.max(0, d - off) / W + (beyond ? beyond(u) / W : 0))), d);
     for (let i = 0; i < n; i++) { // the tops: separate slabs, front edge rounded
       const f = off + D, y = H, s = k => off + D * k / N, a = [[s(N - 1) + (N > 1 ? J / 2 : 0), H - S], [f - B * .5, H - S], [f, H - S + B * .5], [f, y - B], [f - B * .3, y - B * .3], [f - B, y], [s(N - 1) + (N > 1 ? J / 2 : 0), H]];
-      for (let k = 0; k < N; k++) { const p = s(k) + (k ? J / 2 : 0), q = s(k + 1) - J / 2; push(top, k === N - 1 ? a : [[p, H - S], [q, H - S], [q, H], [p, H]], joints[i] + J / 2, joints[i + 1] - J / 2, (d, v, u) => at(u, v, d)); }
+      for (let k = 0; k < N; k++) { const p = s(k) + (k ? J / 2 : 0), q = s(k + 1) - J / 2; push(clay(joints[i], joints[i + 1], s(k), s(k + 1)), k === N - 1 ? a : [[p, H - S], [q, H - S], [q, H], [p, H]], joints[i] + J / 2, joints[i + 1] - J / 2, (d, v, u) => at(u, v, d)); }
     }
     for (let i = 0; i <= n; i++) { // the legs: one under each joint, spreading at the top, so the openings have round corners
       const first = i === 0, last = i === n, lw = first ? ends[0] : last ? ends[1] : L, a = first ? u0 : last ? u1 - lw : joints[i] - L / 2, b = a + lw, g = H - S, l = [], r = [];
@@ -62,6 +66,23 @@ function thinna(T, boxes, buf, box) {
     const ball = (m, x, y, z, a, b, c) => { const P = (i, j) => { const t = Math.PI * i / 10, f = 2 * Math.PI * j / 18, X = x + a * Math.sin(t) * Math.cos(f), Z = z + c * Math.sin(t) * Math.sin(f); return [k.p[0] + X * C + Z * N, k.p[1] + y + b * Math.cos(t), k.p[2] - X * N + Z * C]; }; for (let i = 0; i < 10; i++) for (let j = 0; j < 18; j++) buf(m).pos.push(...P(i, j), ...P(i, j + 1), ...P(i + 1, j + 1), ...P(i, j), ...P(i + 1, j + 1), ...P(i + 1, j)); };
     if (k.pose === 'walk') { ball(m, 0, .19, 0, .07, .075, .17); ball(m, 0, .25, .2, .055, .052, .055); ball(w, 0, .235, .245, .028, .024, .022); for (const x of [-.04, .04]) { for (const z of [-.12, .11]) ball(w, x, .08, z + x * .6, .018, .09, .022); ball(m, x * .85, .3, .195, .016, .028, .012); } for (let i = 0; i < 16; i++) ball(m, 0, .21 + i * .013, -.155 - .045 * Math.sin(i * .28) - i * .003, .014, .017, .015); }
     else { ball(m, 0, .075, 0, .1, .078, .17); ball(m, .035, .1, .16, .055, .05, .055); ball(w, .04, .088, .205, .027, .023, .02); for (const x of [-.03, .03]) ball(m, .035 + x, .15, .155, .016, .026, .012); for (let i = 0; i < 16; i++) ball(m, .1 + .045 * Math.sin(i * .2), .02, -.13 + i * .015, .016, .016, .018); }
+  }
+}
+
+// Clay jali screens: square blocks with a diamond in each, in a steel frame on posts and pads of its own, clear of the verandah. Reads D.jali; east sides only.
+function jali(J, box, quad, trim) {
+  if (!J) return;
+  const clay = (J.glazed ? 'polish:' : 'matt:') + J.tint, F = 'matt:' + trim, { block: B, bar: b, deep: d, post: P, bottom: y0, rows } = J, y1 = y0 + rows * B;
+  for (const S of J.screens) {
+    const [z0, z1] = S.span, n = Math.round((z1 - z0) / B), x0 = S.x, x1 = S.x + d, m = x0 + d / 2;
+    for (let i = 0; i <= n; i++) box(clay, [x0, y0, z0 + i * B - b / 2], [x1, y1, z0 + i * B + b / 2]);
+    for (let k = 0; k <= rows; k++) box(clay, [x0, y0 + k * B - b / 2, z0], [x1, y0 + k * B + b / 2, z1]);
+    // the diamonds, drawn as long slanting bars from edge to edge
+    const w = z1 - z0, h = rows * B, slant = (p, q) => { const e = b / 2 * Math.SQRT2, c = [[p[0], p[1] - e], [q[0], q[1] - e], [q[0], q[1] + e], [p[0], p[1] + e]].map(([z, y]) => [z0 + z, Math.min(y1, Math.max(y0, y0 + y))]), f = x => c.map(([z, y]) => [x, y, z]), a = f(x0 + .006), g = f(x1 - .006); quad(clay, a[0], a[1], a[2], a[3]); quad(clay, g[3], g[2], g[1], g[0]); quad(clay, a[1], a[0], g[0], g[1]); quad(clay, a[3], a[2], g[2], g[3]); };
+    for (let c = B / 2; c < w + h; c += B) { const t0 = Math.max(0, c - h), t1 = Math.min(w, c); slant([t0, c - t0], [t1, c - t1]); const u0 = Math.max(0, c - h), u1 = Math.min(w, c); slant([w - u1, c - u1], [w - u0, c - u0]); }
+    // the frame, its posts and their pads
+    for (const y of [y0 - P, y1]) box(F, [m - P / 2, y, z0 - P], [m + P / 2, y + P, z1 + P]);
+    const k = Math.max(1, Math.round(w / 1.6)); for (let i = 0; i <= k; i++) { const z = i === 0 ? z0 - P / 2 : i === k ? z1 + P / 2 : z0 + Math.round(n * i / k) * B; box(F, [m - P / 2, 0, z - P / 2], [m + P / 2, y1 + P, z + P / 2]); box('matt:#b9b6ae', [m - .17, 0, z - .17], [m + .17, .05, z + .17]); }
   }
 }
 
@@ -199,6 +220,7 @@ function build(D, paint_) {
   }
 
   thinna(D.thinna, boxes, buf, box);
+  jali(D.jali, box, quad, trim);
 
   // inside walls
   for (const p of D.partitions || []) {
@@ -215,7 +237,8 @@ function build(D, paint_) {
   for (const r of D.rooms) {
     const lvl = levelOf(r); labels.push({ name: r.name, at: [(r.rect[0] + r.rect[2]) / 2, lvl + .1, (r.rect[1] + r.rect[3]) / 2], up: r.type === 'roofdeck', size: (r.rect[2] - r.rect[0]) * (r.rect[3] - r.rect[1]) });
     if (r.outdoor) continue; const c = boxes[r.c];
-    box('matt:' + paint(r.floor, paint(P.floor, '#c39a6b')), [Math.max(r.rect[0], c.x + IN), lvl - .015, Math.max(r.rect[1], c.z + IN)], [Math.min(r.rect[2], c.x1 - IN), lvl, Math.min(r.rect[3], c.z1 - IN)]);
+    const fl = r.floor || P.floor, fx = [c.x + IN, c.z + IN, c.x1 - IN, c.z1 - IN];
+    box(fl && fl.set === 'terracotta' ? tiled(fl.tint, ...fx, .3) : 'matt:' + paint(r.floor, paint(P.floor, '#c39a6b')), [Math.max(r.rect[0], c.x + IN), lvl - .015, Math.max(r.rect[1], c.z + IN)], [Math.min(r.rect[2], c.x1 - IN), lvl, Math.min(r.rect[3], c.z1 - IN)]);
   }
   function levelOf(r) {
     if (!r.outdoor) return boxes[r.c].y + FLOOR;
@@ -225,7 +248,7 @@ function build(D, paint_) {
   for (const d of D.decks || []) {
     const [x0, z0, x1, z1] = d.rect; if (d.on_roof) grp = 'roof';
     const m = 'matt:' + paint({ set: d.set || 'wood_deck' }, '#a87b4f'), alongZ = d.boards === 'z', n = Math.round((alongZ ? x1 - x0 : z1 - z0) / .145), w = (alongZ ? x1 - x0 : z1 - z0) / n;
-    if (d.finish === 'polished') box('polish:' + d.tint, [x0, d.y - .06, z0], [x1, d.y, z1]); // one smooth floor in place of boards
+    if (d.finish === 'polished' || d.finish === 'tiles') box(d.finish === 'tiles' ? tiled(d.tint, x0, z0, x1, z1, .3) : 'polish:' + d.tint, [x0, d.y - .06, z0], [x1, d.y, z1]); // one smooth floor in place of boards
     else for (let i = 0; i < n; i++) alongZ ? box(m, [x0 + i * w + .003, d.y - .03, z0], [x0 + (i + 1) * w - .003, d.y, z1]) : box(m, [x0, d.y - .03, z0 + i * w + .003], [x1, d.y, z0 + (i + 1) * w - .003]);
     box('matt:#7a5a3a', [x0 + .02, d.y - (d.on_roof ? .08 : .2), z0 + .02], [x1 - .02, d.y - .032, z1 - .02]);
     if (!d.on_roof) for (let x = x0 + .2; x < x1; x += (x1 - x0 - .4) / Math.max(1, Math.round((x1 - x0) / 2.2)) - .0001) for (let z = z0 + .2; z < z1; z += (z1 - z0 - .4) / Math.max(1, Math.round((z1 - z0) / 2.2)) - .0001) box('matt:#b9b6ae', [x - .08, 0, z - .08], [x + .08, d.y - .2, z + .08]);
