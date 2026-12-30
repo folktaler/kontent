@@ -30,23 +30,23 @@ footer{padding:0 max(16px,calc(50vw - 620px)) 30px;font-size:13px;line-height:1.
 <header><svg viewBox="0 0 6200 800" role="img" aria-label="Kontent"><path d="M0 0L200 0L200 800L0 800ZM499 0L800 0L200 533.3L200 265.7ZM200 534.3L200 266.7L800 800L499 800ZM1800 0L2000 0L2000 800L1800 800ZM2400 0L2600 0L2600 800L2400 800ZM2000 0L2400 485.5L2400 800L2000 314.5ZM2700 0L3500 0L3500 160L2700 160ZM3000 160L3200 160L3200 800L3000 800ZM3600 0L3800 0L3800 800L3600 800ZM3800 0L4400 0L4400 160L3800 160ZM3800 320L4300 320L4300 480L3800 480ZM3800 640L4400 640L4400 800L3800 800ZM4500 0L4700 0L4700 800L4500 800ZM5100 0L5300 0L5300 800L5100 800ZM4700 0L5100 485.5L5100 800L4700 314.5ZM5400 0L6200 0L6200 160L5400 160ZM5700 160L5900 160L5900 800L5700 800Z" fill="#ffffff"/><path d="M900 0L1100 0L1100 800L900 800ZM1500 0L1700 0L1700 800L1500 800ZM1100 0L1500 0L1500 160L1100 160ZM1100 640L1500 640L1500 800L1100 800Z" fill="#ffffff"/><path d="M1100 160L1500 160L1500 640L1100 640Z" fill="#e8952b"/><path d="M1100 160L1500 160L1100 640Z" fill="#f6bd3a"/></svg></header>
 <div id="stage"><canvas id="c" aria-label="3D model of the container home. Drag to turn, pinch or scroll to zoom."></canvas><div id="labels"></div>
 <div class="top"><h1 id="name">Pera<span lang="ml">പെര</span></h1><p id="tag">Two 40 ft containers, one roof, and a breezeway between them.</p></div><div id="msg">Loading the home…</div>
-<div class="bar"><div class="seg" id="ver" role="group" aria-label="Version"></div><div class="seg" id="view" role="group" aria-label="View"></div></div></div>
+<div class="bar"><div class="seg" id="view" role="group" aria-label="View"></div></div></div>
 <main>
 <section><h2>Changes so far</h2><dl id="edits"><div><dd>None yet. This is The Dogtrot as its maker drew it.</dd></div></dl></section>
 </main>
 <footer><p>This is an idea, not a building plan. A structural engineer has to check it before any steel is cut.</p><p>Kontent, by <a href="https://folktaler.com">folktaler</a>. Based on The Dogtrot by Brandon Hoult. <a href="credits.html">Credits and licence</a></p></footer>
 <script src="lib/three.min.js"></script>
 <script src="lib/OrbitControls.js"></script>
-<script src="house.js"></script>
+<script src="house.js?v=565c5fb2"></script>
 <script>(() => {
 const $ = i => document.getElementById(i);
 // Each edit the owner asks for: what they said, and what changed. The home itself is kontent-home.json; dogtrot.json stays as its maker drew it.
 const EDITS = [['The home is called Pera, പെര', 'Home, in spoken Malayalam. The design it started from is The Dogtrot. 30 December 2026.'], ['Our logo on the site and on the home', 'Kontent is painted on the long outer wall, under the windows, in the green of the logo. The walls stay white. 30 December 2026.']];
-// The name of our version: in English, then in Malayalam. The original keeps its maker's name.
+// The name of the home: in English, then in Malayalam.
 const NAME = ['Pera', 'പെര'];
 if (EDITS.length) { $('edits').textContent = ''; for (const [said, did] of EDITS) { const d = document.createElement('div'), a = document.createElement('dt'), b = document.createElement('dd'); a.textContent = said; b.textContent = did; d.append(a, b); $('edits').append(d); } }
 const PORCH = [[-.55, 2.15, 9.4], [.1, 1.75, 0]];
-const S = { ver: 'now', view: 'out' };
+const S = { view: 'out' };
 THREE.ColorManagement.legacyMode = false;
 const stage = $('stage'); let R;
 try { R = new THREE.WebGLRenderer({ canvas: $('c'), antialias: true, alpha: true }); }
@@ -61,7 +61,7 @@ const mats = {}, mat = k => mats[k] ||= (() => { const [t, c] = k.split(':'), M 
   return t === 'glass' ? M({ color: '#a9c7cf', transparent: true, opacity: .3, roughness: .08, metalness: .2, depthWrite: false }) : t === 'mirror' ? M({ color: '#cfe0e4', roughness: .15, metalness: .5 }) : t === 'slat' ? M({ color: '#dfe9ea', roughness: .35 }) : t === 'leaf' ? M({ color: '#4f7d45' }) : t === 'lamp' ? M({ color: '#fff0c9', emissive: '#ffcf7a', emissiveIntensity: .5 }) : t === 'fire' ? M({ color: '#3a2a20', emissive: '#e07b2e', emissiveIntensity: .45 }) : t === 'solar' ? M({ color: '#1b2c4a', roughness: .25, metalness: .3 }) : t === 'paint' ? M({ color: new THREE.Color(c).multiplyScalar(.6), roughness: .9 }): M({ color: c, roughness: t === 'steel' ? .55 : t === 'metal' ? .45 : .88, metalness: t === 'metal' ? .35 : .05 }); })();
 let house = null, tags = [], raw = {};
 async function load() {
-  const f = S.ver === 'made' ? 'dogtrot.json' : 'kontent-home.json'; const get = async n => raw[n] ||= await (await fetch('data/' + n, { cache: 'no-cache' })).json(), logo = S.ver === 'made' ? null : await get('logo.json'); await get(f); if ((S.ver === 'made' ? 'dogtrot.json' : 'kontent-home.json') !== f) return;
+  const f = 'kontent-home.json', get = async n => raw[n] ||= await (await fetch('data/' + n, { cache: 'no-cache' })).json(), logo = await get('logo.json'); await get(f);
   const made = buildHouse(raw[f], logo), g = new THREE.Group();
   for (const p of made.parts) { const b = new THREE.BufferGeometry(); b.setAttribute('position', new THREE.Float32BufferAttribute(p.pos, 3)); b.computeVertexNormals(); const m = new THREE.Mesh(b, mat(p.mat)); m.castShadow = !/^(glass|lamp|paint)/.test(p.mat); m.receiveShadow = true; m.userData.roof = p.group === 'roof'; g.add(m); }
   if (house) { scene.remove(house); house.children.forEach(m => m.geometry.dispose()); } house = g; scene.add(g);
@@ -77,8 +77,7 @@ function look() {
 }
 function seg(id, items, set) { $(id).innerHTML = items.map(([k, l]) => `<button type="button" data-k="${k}" aria-pressed="${S[id] === k}">${l}</button>`).join(''); $(id).hidden = items.length < 2; $(id).style.display = items.length < 2 ? 'none' : ''; $(id).onclick = e => { const b = e.target.closest('button'); if (b && S[id] !== b.dataset.k) { S[id] = b.dataset.k; draw(); set(); } }; }
 function draw() {
-  const [en, ml] = S.ver === 'made' ? ['The Dogtrot'] : NAME; $('name').textContent = en; if (ml) { const e = document.createElement('span'); e.lang = 'ml'; e.textContent = ml; $('name').append(e); }
-  seg('ver', EDITS.length ? [['now', 'Our version'], ['made', 'Original']] : [], load);
+  const [en, ml] = NAME; $('name').textContent = en; if (ml) { const e = document.createElement('span'); e.lang = 'ml'; e.textContent = ml; $('name').append(e); }
   seg('view', [['out', 'Outside'], ['top', 'Roof off'], ['in', 'In the breezeway']], () => { roof(); look(); });
 }
 function size() { const w = stage.clientWidth, h = stage.clientHeight; R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
