@@ -47,7 +47,6 @@
   {"m":"closet_open_100","p":[3.6,0,1.495]},
   {"m":"coat_hooks","p":[-1.9,1.24,0.66],"r":-90,"s":[0.82,0.62,1]},
   {"m":"c_mugs","p":[-2.05,0.91,-1.48],"r":-90},
-  {"m":"plant_small_a","p":[-2.0,0.91,-0.88]},
   {"m":"c_coffee","p":[-2.1,0.91,-1.62],"r":-90},
   {"m":"k_base_30","p":[-1.9,0,-1.55],"r":-90},
   {"m":"pantry_90","p":[-1.9,0,-2.15],"r":-90},
@@ -67,31 +66,42 @@
   {"m":"downlight","p":[-3.0,0,-3.2]},{"m":"downlight","p":[-3.0,0,-2.1]},{"m":"downlight","p":[-3.0,0,-1.0]},
   {"m":"sofa_200","p":[-3.66,0,3.42],"r":90},{"m":"rug_160x230","p":[-3.0,0,3.4],"r":0},{"m":"coffee_table_b","p":[-2.78,0,3.36],"r":90,"s":[1.0,1.0,0.85]},{"m":"tray_set","p":[-2.79,0.38,3.2],"r":20},{"m":"magazines","p":[-2.78,0.38,3.62],"r":80},
   {"m":"armchair_b","p":[-3.68,0,5.35],"r":155}, {"m":"tv_43","p":[-1.9,0.9,3.93],"r":-90},{"m":"side_table_a","p":[-3.94,0,4.64],"s":[0.85,0.85,0.85]},{"m":"table_lamp_a","p":[-3.94,0.43,4.64]},{"m":"floor_lamp_a","p":[-3.86,0,2.1],"r":90},{"m":"art_a","p":[-4.138,1.15,2.08],"r":90},
-  {"m":"ceiling_disc","p":[-3.0,0,3.4]},{"m":"plant_mid_a","p":[-1.3,0,-5.6]},
+  {"m":"ceiling_disc","p":[-3.0,0,3.4]},
   {"m":"washer_dryer_stack","p":[-2.35,0,-5.896],"r":0},{"m":"coat_hooks","p":[-3.0,0.95,-5.39],"r":90,"s":[0.9,1.0,1.0]},{"m":"boots","p":[-2.86,0,-5.39],"r":90},
-  {"m":"toilet_wall","p":[-3.62,0,-5.896]},{"m":"basin_corner_40","p":[-4.138,0,-4.45],"r":90},{"m":"mirror_round_60","p":[-4.138,1.2,-4.45],"r":90},{"m":"toilet_roll","p":[-3.095,0.65,-5.25],"r":-90},{"m":"plant_small_b","p":[-3.42,1.12,-5.77]},{"m":"art_b","p":[-3.095,1.15,-5.3],"r":-90},
+  {"m":"toilet_wall","p":[-3.62,0,-5.896]},{"m":"basin_corner_40","p":[-4.138,0,-4.45],"r":90},{"m":"mirror_round_60","p":[-4.138,1.2,-4.45],"r":90},{"m":"toilet_roll","p":[-3.095,0.65,-5.25],"r":-90},{"m":"art_b","p":[-3.095,1.15,-5.3],"r":-90},
   {"m":"curtain_pair_240","p":[1.9,2.38,4.5],"r":90,"s":[0.93,1.0,1.0]},{"m":"ceiling_disc","p":[3.0,0,4.4]},{"m":"downlight","p":[2.8,0,2.0]},{"m":"downlight","p":[3.6,0,2.0]},
   {"m":"shower_120x80","p":[3.525,0,-1.405]},{"m":"vanity_90","p":[4.138,0,0.0],"r":-90},{"m":"mirror_rect_90","p":[4.138,1.2,0.0],"r":-90},{"m":"toilet_wall","p":[4.138,0,0.92],"r":-90},{"m":"toilet_roll","p":[3.6,0.65,1.405],"r":180},{"m":"towel_hooks","p":[3.23,1.0,1.405],"r":180},{"m":"bath_mat","p":[3.40,0,-0.28],"r":0},{"m":"bath_stool","p":[3.12,0,-0.42],"r":90},
   {"m":"rug_runner_70x240","p":[2.36,0,0.0]},{"m":"art_b","p":[2.82,1.2,-0.85],"r":-90},{"m":"art_h","p":[2.82,1.15,0.95],"r":-90},
   {"m":"bed_double","p":[3.41,0,-4.87]},{"m":"nightstand_b","p":[2.42,0,-5.67]},{"m":"table_lamp_b","p":[2.42,0.5,-5.67]},{"m":"art_d","p":[3.41,1.2,-5.896]},{"m":"rug_120x180","p":[2.9,0,-4.4],"r":90},
-  {"m":"desk_120","p":[3.83,0,-3.1],"r":-90},{"m":"office_chair","p":[3.15,0,-3.15],"r":80},{"m":"laptop","p":[3.8,0.74,-3.1],"r":-90},{"m":"table_lamp_a","p":[3.95,0.74,-3.58],"r":-90},{"m":"wardrobe_100","p":[4.138,0,-2.0],"r":-90},{"m":"plant_small_a","p":[3.95,0.74,-2.65]},
-  {"m":"sofa_out_200","p":[1.36,0,2.2],"r":-90},{"m":"coffee_table_out","p":[0.35,0,2.2],"r":90},{"m":"lounge_chair_out","p":[-1.28,0,4.55],"r":75},{"m":"side_table_b","p":[-1.5,0,3.85]},{"m":"plant_tall_a","p":[-1.4,0,6.3]},{"m":"string_lights_4m","p":[0,2.6,3.6],"s":[0.88,1.0,1.0],"on":"porch"},{"m":"string_lights_4m","p":[0,2.6,0.7],"s":[0.88,1.0,1.0],"on":"porch"},{"m":"string_lights_4m","p":[0,2.6,-2.0],"s":[0.88,1.0,1.0],"on":"porch"},{"m":"string_lights_4m","p":[0,2.6,-4.8],"s":[0.88,1.0,1.0],"on":"porch"},{"m":"pots_group","p":[1.2,0,6.2],"r":-60},
+  {"m":"desk_120","p":[3.83,0,-3.1],"r":-90},{"m":"office_chair","p":[3.15,0,-3.15],"r":80},{"m":"laptop","p":[3.8,0.74,-3.1],"r":-90},{"m":"table_lamp_a","p":[3.95,0.74,-3.58],"r":-90},{"m":"wardrobe_100","p":[4.138,0,-2.0],"r":-90},
+  {"m":"sofa_out_200","p":[1.36,0,2.2],"r":-90},{"m":"coffee_table_out","p":[0.35,0,2.2],"r":90},{"m":"lounge_chair_out","p":[-1.28,0,4.55],"r":75},{"m":"side_table_b","p":[-1.5,0,3.85]},{"m":"string_lights_4m","p":[0,2.6,3.6],"s":[0.88,1.0,1.0],"on":"porch"},{"m":"string_lights_4m","p":[0,2.6,0.7],"s":[0.88,1.0,1.0],"on":"porch"},{"m":"string_lights_4m","p":[0,2.6,-2.0],"s":[0.88,1.0,1.0],"on":"porch"},{"m":"string_lights_4m","p":[0,2.6,-4.8],"s":[0.88,1.0,1.0],"on":"porch"},
   {"m":"dining_set_out","p":[-0.2,0,-2.0]},{"m":"adirondack","p":[1.1,0,-5.15],"r":-115},{"m":"adirondack","p":[1.1,0,-6.3],"r":-65},
   {"m":"doormat","p":[-1.5,0,-0.27],"r":90},{"m":"doormat","p":[1.5,0,0.65],"r":-90},{"m":"lantern_floor","p":[0.35,0.36,2.3],"on":"porch"},{"m":"light_wall_out","p":[-1.8,1.75,0.45],"r":90,"on":"porch"},{"m":"light_wall_out","p":[1.8,1.75,-0.1],"r":-90,"on":"porch"},{"m":"light_wall_out","p":[-1.8,1.75,-3.9],"r":90,"on":"porch"},{"m":"light_wall_out","p":[1.8,1.75,-4.3],"r":-90,"on":"porch"},
-  {"m":"hammock","p":[7.2,0,1.2],"r":70,"on":"ground"},{"m":"bbq","p":[-5.95,0,-3.4],"r":-90,"on":"ground"},{"m":"rain_barrel","p":[-5.95,0,-5.4],"r":-90,"on":"ground"},{"m":"planter_herbs","p":[-3.0,0,7.75],"r":0,"on":"ground"},{"m":"bench_out","p":[3.2,0,7.95],"on":"ground"} ],
+  {"m":"hammock","p":[7.2,0,1.2],"r":70,"on":"ground"},{"m":"bbq","p":[-5.95,0,-3.4],"r":-90,"on":"ground"},{"m":"rain_barrel","p":[-5.95,0,-5.4],"r":-90,"on":"ground"},{"m":"bench_out","p":[3.2,0,7.95],"on":"ground"} ],
  "thinna": {
   "about": "A running red oxide verandah (thinna) round both boxes, at sitting height. Metres. It does not touch the steel.",
   "height": 0.45, "depth": 1.10, "fall": 0.02, "rows": 2, "leg_deep": 0.30, "beam": 0.10, "slab": 0.10, "off": 0.05, "joint": 0.01,
   "leg": 0.28, "leg_corner": 0.20, "leg_back": 0.10, "inset": 0.03, "corner": 0.10, "soft": 0.03,
   "long": 14, "short": 2, "steps_gap": 0.02,
   "tint": "#62261b", "tint_legs": "#5a2218",
-  "gravel": {"tint": "#b9ae9a", "top": 0.02, "reach": 1.6, "reach_ends": 1.6},
-  "cats": [
-   {"pose": "walk", "p": [5.6, 0.02, 3.6], "r": 75, "tint": "#c9803f", "tint2": "#f1e3cf"},
-   {"pose": "lie", "p": [5.1, 0.435, 5.2], "r": 25, "tint": "#4b4a49", "tint2": "#e9e6e0"} ]
+  "gravel": {"tint": "#b9ae9a", "top": 0.02, "reach": 1.6, "reach_ends": 1.6}
  },
  "decks": [ {"rect":[-1.8,-6.946,1.8,6.946],"y":0.6,"boards":"z","finish":"polished","tint":"#6f2a1f","steps":["south","north"],"step_top":0.435} ],
  "roofs": [
   {"type": "gable", "rect": [-5.75, -7.6, 5.75, 7.6], "y": 2.9095, "rise": 1.8005, "high": "north", "set": "steel_galvanized", "soffit": "shiplap", "soffit_tint": "#b9d3d6", "posts": [[-1.86, -5.9, 3.346], [-1.86, -2.95, 3.346], [-1.86, 0, 3.346], [-1.86, 2.95, 3.346], [-1.86, 5.9, 3.346], [1.86, -5.9, 3.346], [1.86, -2.95, 3.346], [1.86, 0, 3.346], [1.86, 2.95, 3.346], [1.86, 5.9, 3.346]], "solar": [{"cols": 8, "rows": 2, "side": "east", "from_ridge": 2.594}, {"cols": 8, "rows": 2, "side": "west", "from_ridge": 2.594}]} ],
+ "set_aside": {
+  "about": "Taken out for now, not drawn. To bring them back, move the plants into items and the cats into thinna.cats.",
+  "plants": [
+   {"m":"plant_small_a","p":[-2.0,0.91,-0.88]},
+   {"m":"plant_mid_a","p":[-1.3,0,-5.6]},
+   {"m":"plant_small_b","p":[-3.42,1.12,-5.77]},
+   {"m":"plant_small_a","p":[3.95,0.74,-2.65]},
+   {"m":"plant_tall_a","p":[-1.4,0,6.3]},
+   {"m":"pots_group","p":[1.2,0,6.2],"r":-60},
+   {"m":"planter_herbs","p":[-3.0,0,7.75],"r":0,"on":"ground"} ],
+  "cats": [
+   {"pose": "walk", "p": [5.6, 0.02, 3.6], "r": 75, "tint": "#c9803f", "tint2": "#f1e3cf"},
+   {"pose": "lie", "p": [5.1, 0.435, 5.2], "r": 25, "tint": "#4b4a49", "tint2": "#e9e6e0"} ]
+ },
  "hero": {"eye":[3.0,2.0,16.4],"look":[-0.15,2.05,0.0],"fov":42}
 }
