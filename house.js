@@ -109,9 +109,10 @@ function build(D, paint_) {
     const [a, b] = o.span, s = y + (o.sill || 0), h = y + o.head, F = 'matt:' + trim, t = .05, n = o.panes || 1, st = o.style || '';
     if (st === 'logo') { // the O of the logo: a green frame, a quarter of the window wide at the sides and a fifth above and below around glass in the logo's two yellows
       const w = (b - a) / 4, k = (h - s) / 5, G = 'paint:' + (paint_ ? paint_.letter : trim), c = [f.at(b - w, h - k, .055), f.at(a + w, h - k, .055), f.at(a + w, s + k, .055), f.at(b - w, s + k, .055)];
-      for (const e of [[a, a + .015, s, h], [b - .015, b, s, h], [a, b, h - .015, h], [a, b, s, s + .015]]) slab(F, f, ...e, .078, .12); // the fixed lining behind it
-      grp = 'sash'; sash = { at: f.at((a + b) / 2, h, -.035), size: b - a }; // frame and glass are one piece that hangs from its top edge and swings out
-      for (const e of [[a, a + w, s, h], [b - w, b, s, h], [a + w, b - w, h - k, h], [a + w, b - w, s, s + k]]) slab(G, f, ...e, -.035, .075);
+      const r = .05; // the outer 5 cm of the frame stay on the wall, so the O still reads when the window stands open
+      for (const e of [[a, a + r, s, h], [b - r, b, s, h], [a + r, b - r, h - r, h], [a + r, b - r, s, s + r]]) slab(G, f, ...e, -.035, .12);
+      grp = 'sash'; sash = { at: f.at((a + b) / 2, h - r, -.035), size: b - a - 2 * r }; // frame and glass are one piece that hangs from its top edge and swings out
+      for (const e of [[a + r, a + w, s + r, h - r], [b - w, b - r, s + r, h - r], [a + w, b - w, h - k, h - r], [a + w, b - w, s + r, s + k]]) slab(G, f, ...e, -.035, .075);
       buf('lit:#f6bd3a').pos.push(...c[0], ...c[3], ...c[1]); buf('lit:#e8952b').pos.push(...c[1], ...c[3], ...c[2]); grp = 'base'; return;
     }
     const jam = o.type === 'open' ? paint({ set: 'cedar_clad' }) : trim;
