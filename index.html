@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kontent home in 3D</title>
+<meta name="description" content="A home made from two shipping containers, in 3D. Turn it around, lift the roof and watch it change.">
+<meta property="og:title" content="Kontent home in 3D"><meta property="og:description" content="A home made from two shipping containers, in 3D. Turn it around, lift the roof and watch it change."><meta property="og:type" content="website"><meta property="og:url" content="https://folktaler.github.io/kontent/"><meta property="og:image" content="https://folktaler.github.io/kontent/preview.jpg"><meta name="theme-color" content="#b9d6df">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Archivo;src:url(lib/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{color-scheme:light;--g:#1f5e48;--ink:#14231d;--sky:#d5e6ea;--paper:#fff;--sun:#f6bd3a}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--g);color:#fff;font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+#stage{position:relative;height:min(84svh,900px);min-height:520px;background:linear-gradient(#b9d6df,#eef3ee 75%);overflow:hidden;color:var(--ink)}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+.top{position:absolute;inset:0 0 auto;padding:18px max(16px,calc(50vw - 620px));pointer-events:none}
+h1{margin:0;font-size:clamp(30px,5vw,48px);line-height:1.02;font-weight:750;font-stretch:88%;letter-spacing:-.01em}#stage.in h1,#stage.in .top p{width:fit-content;background:#fffffff0;padding:4px 10px;border-radius:8px}[hidden]{display:none!important}
+.top p{margin:6px 0 0;max-width:42ch}
+.bar{position:absolute;inset:auto 0 0;padding:12px max(12px,calc(50vw - 620px)) 14px;display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;pointer-events:none}
+.seg{display:flex;background:var(--paper);border-radius:12px;padding:3px;pointer-events:auto;box-shadow:0 2px 14px #14231d2e}
+.seg button{border:0;background:none;color:var(--ink);font:600 15px/1.15 Archivo,sans-serif;min-height:44px;padding:4px 13px;border-radius:9px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--g);color:#fff}.seg button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+#labels span{position:absolute;left:0;top:0;padding:2px 8px;border-radius:6px;background:#fffffff0;font:600 13px/1.3 Archivo,sans-serif;white-space:nowrap;pointer-events:none}
+#msg{position:absolute;inset:45% 16px auto;text-align:center;font-weight:600}
+main{padding:34px max(16px,calc(50vw - 620px)) 44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:30px 48px}
+h2{margin:0 0 8px;font-size:24px;line-height:1.1;font-weight:700;font-stretch:90%}main p{margin:0 0 10px;max-width:62ch}main a{color:#fff;text-underline-offset:3px}
+dl{margin:0;display:grid;gap:14px}dt{font-weight:700}dd{margin:2px 0 0;font-size:15px}
+</style></head><body>
+<div id="stage"><canvas id="c" aria-label="3D model of the container home. Drag to turn, pinch or scroll to zoom."></canvas><div id="labels"></div>
+<div class="top"><h1 id="name">The Dogtrot</h1><p id="tag">Two 40 ft containers, one roof, and a breezeway between them.</p></div><div id="msg">Loading the home…</div>
+<div class="bar"><div class="seg" id="ver" role="group" aria-label="Version"></div><div class="seg" id="view" role="group" aria-label="View"></div></div></div>
+<main>
+<section><h2>Changes so far</h2><dl id="edits"><div><dd>None yet. This is The Dogtrot as its maker drew it.</dd></div></dl></section>
+<section><h2>Whose design this is</h2><p>The Dogtrot is by Brandon Hoult, from the open project <a href="https://github.com/bhoult/container">container</a>, shared under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0 licence</a>. Anyone may change and share it, as long as the name and the licence stay and the changed files are shared the same way.</p><p>The <a href="data/kontent-home.json">design file</a>, the <a href="house.js">drawing code</a> and the <a href="LICENSE">full licence</a> are open to all.</p><p>The furniture here is drawn as simple blocks.</p><p>This is an idea, not a building plan. A structural engineer has to check the design before any steel is cut.</p></section>
+</main>
+<script src="lib/three.min.js"></script>
+<script src="lib/OrbitControls.js"></script>
+<script src="house.js"></script>
+<script>{
+const $ = i => document.getElementById(i);
+// Each edit the owner asks for: what they said, and what changed. The home itself is kontent-home.json; dogtrot.json stays as its maker drew it.
+const EDITS = [];
+const PORCH = [[-.55, 2.15, 9.4], [.1, 1.75, 0]];
+const S = { ver: 'now', view: 'out' };
+THREE.ColorManagement.legacyMode = false;
+const stage = $('stage'), R = new THREE.WebGLRenderer({ canvas: $('c'), antialias: true, alpha: true });
+R.outputEncoding = THREE.sRGBEncoding; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.12;
+const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(42, 1, .1, 200), orb = new THREE.OrbitControls(cam, $('c'));
+Object.assign(orb, { enableDamping: true, maxPolarAngle: Math.PI / 2 - .02, minDistance: 1.5, maxDistance: 45 });
+scene.add(new THREE.HemisphereLight('#e4f1f7', '#8d8a72', .95)); const sun = new THREE.DirectionalLight('#fff1d8', 2.1); sun.position.set(13, 19, 15); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 1, far: 60 }); sun.shadow.bias = -.0004; sun.shadow.normalBias = .06; scene.add(sun);
+const ground = new THREE.Mesh(new THREE.CircleGeometry(17, 72), new THREE.MeshStandardMaterial({ color: '#93a56b', roughness: 1 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+const mats = {}, mat = k => mats[k] ||= (() => { const [t, c] = k.split(':'), M = o => new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: .85, ...o });
+  return t === 'glass' ? M({ color: '#a9c7cf', transparent: true, opacity: .3, roughness: .08, metalness: .2, depthWrite: false }) : t === 'mirror' ? M({ color: '#cfe0e4', roughness: .15, metalness: .5 }) : t === 'slat' ? M({ color: '#dfe9ea', roughness: .35 }) : t === 'leaf' ? M({ color: '#4f7d45' }) : t === 'lamp' ? M({ color: '#fff0c9', emissive: '#ffcf7a', emissiveIntensity: .5 }) : t === 'fire' ? M({ color: '#3a2a20', emissive: '#e07b2e', emissiveIntensity: .45 }) : t === 'solar' ? M({ color: '#1b2c4a', roughness: .25, metalness: .3 }) : M({ color: c, roughness: t === 'steel' ? .55 : t === 'metal' ? .45 : .88, metalness: t === 'metal' ? .35 : .05 }); })();
+let house = null, tags = [], raw = {};
+async function load() {
+  const f = S.ver === 'made' ? 'dogtrot.json' : 'kontent-home.json'; raw[f] ||= await (await fetch('data/' + f, { cache: 'no-cache' })).json(); if ((S.ver === 'made' ? 'dogtrot.json' : 'kontent-home.json') !== f) return;
+  const made = buildHouse(raw[f]), g = new THREE.Group();
+  for (const p of made.parts) { const b = new THREE.BufferGeometry(); b.setAttribute('position', new THREE.Float32BufferAttribute(p.pos, 3)); b.computeVertexNormals(); const m = new THREE.Mesh(b, mat(p.mat)); m.castShadow = !/^(glass|lamp)/.test(p.mat); m.receiveShadow = true; m.userData.roof = p.group === 'roof'; g.add(m); }
+  if (house) { scene.remove(house); house.children.forEach(m => m.geometry.dispose()); } house = g; scene.add(g);
+  $('labels').textContent = ''; tags = made.labels.filter(l => !l.up && l.size > 3.3).map(l => { const e = document.createElement('span'); e.textContent = l.name.split(/ and | in the /)[0]; $('labels').append(e); return { e, v: new THREE.Vector3(...l.at) }; });
+  $('msg').hidden = true; roof();
+}
+const roof = () => { const off = S.view === 'top'; house && house.children.forEach(m => m.visible = !(off && m.userData.roof)); $('labels').hidden = !off; stage.classList.toggle('in', S.view === 'in'); };
+function look() {
+  const tall = Math.max(1, 1.45 / cam.aspect); let e, t; cam.fov = S.view === 'in' ? 62 : 42;
+  if (S.view === 'out') { t = [0, 1.7, 0]; e = [-11.6, 5.6, 14.2].map((v, i) => t[i] + (v - t[i]) * tall); }
+  else if (S.view === 'top') { const k = Math.max(1, 1.15 / cam.aspect); t = [0, .4, 1.5]; e = [0, 22 * k, 7.5 * k]; } else [e, t] = PORCH;
+  cam.position.set(...e); orb.target.set(...t); cam.updateProjectionMatrix(); orb.update();
+}
+function seg(id, items, set) { $(id).innerHTML = items.map(([k, l]) => `<button type="button" data-k="${k}" aria-pressed="${S[id] === k}">${l}</button>`).join(''); $(id).hidden = items.length < 2; $(id).style.display = items.length < 2 ? 'none' : ''; $(id).onclick = e => { const b = e.target.closest('button'); if (b && S[id] !== b.dataset.k) { S[id] = b.dataset.k; draw(); set(); } }; }
+function draw() {
+  seg('ver', EDITS.length ? [['now', 'Our version'], ['made', 'Original']] : [], load);
+  seg('view', [['out', 'Outside'], ['top', 'Roof off'], ['in', 'In the breezeway']], () => { roof(); look(); });
+  if (EDITS.length) { $('edits').textContent = ''; for (const [said, did] of EDITS) { const d = document.createElement('div'), a = document.createElement('dt'), b = document.createElement('dd'); a.textContent = said; b.textContent = did; d.append(a, b); $('edits').append(d); } }
+}
+function size() { const w = stage.clientWidth, h = stage.clientHeight; R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+const p = new THREE.Vector3(); let lastA = 0;
+function tick() { orb.update(); R.render(scene, cam); if (S.view === 'top') for (const t of tags) { p.copy(t.v).project(cam); t.e.style.transform = `translate(${(p.x + 1) / 2 * stage.clientWidth}px,${(1 - p.y) / 2 * stage.clientHeight}px) translate(-50%,-50%)`; } requestAnimationFrame(tick); }
+new ResizeObserver(() => { size(); if (Math.abs(cam.aspect - lastA) > .1) { lastA = cam.aspect; look(); } }).observe(stage);
+draw(); size(); lastA = cam.aspect; look(); load().catch(() => { $('msg').hidden = false; $('msg').textContent = 'The home could not load. Please open the page again.'; }); tick();
+}</script></body></html>
