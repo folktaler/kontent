@@ -10,6 +10,57 @@ const paint = (f, d) => (f && (f.tint || COL[f.set])) || d;
 // how deep the ribbed steel lies at a distance t along a wall: .012 on a raised rib, .048 in a groove
 const PITCH = .278, ribDepth = d => { const t = (d % PITCH + PITCH) % PITCH; return .012 + .036 * (t < .072 ? 0 : t < .14 ? (t - .072) / .068 : t < .208 ? 1 : 1 - (t - .208) / .07); };
 
+// The thinna: a running red oxide seat round the two boxes, on its own legs, open below for air and cats.
+// Reads D.thinna from the design file. In house.js, call it as  thinna(D.thinna, boxes, buf, box);  just before "// inside walls".
+function thinna(T, boxes, buf, box) {
+  if (!T) return;
+  const { height: H, depth: W, slab: S, off, leg: L, leg_back: K, inset: I, corner: R, soft: B, joint: J } = T, top = 'matt:' + T.tint, low = 'matt:' + T.tint_legs;
+  // a flat, bulging shape (points a, y), stretched from c0 to c1; at(a, y, c) puts it in the world; every face looks outwards
+  const push = (m, poly, c0, c1, at) => {
+    const p = buf(m).pos, n = poly.length, mid = [0, 1].map(k => poly.reduce((s, q) => s + q[k], 0) / n), O = at(...mid, (c0 + c1) / 2);
+    const tri = (A, B, C) => { const e = B.map((v, i) => v - A[i]), f = C.map((v, i) => v - A[i]), out = (e[1] * f[2] - e[2] * f[1]) * (A[0] - O[0]) + (e[2] * f[0] - e[0] * f[2]) * (A[1] - O[1]) + (e[0] * f[1] - e[1] * f[0]) * (A[2] - O[2]); p.push(...A, ...(out < 0 ? C : B), ...(out < 0 ? B : C)); };
+    for (let i = 0; i < n; i++) {
+      const q = poly[i], r = poly[(i + 1) % n];
+      tri(at(...q, c0), at(...r, c0), at(...r, c1)); tri(at(...q, c0), at(...r, c1), at(...q, c1));
+      for (const c of [c0, c1]) tri(at(...mid, c), at(...q, c), at(...r, c));
+    }
+  };
+  // one straight run: u goes along the wall from u0 to u1, d is the distance from the wall
+  const run = (u0, u1, n, at, ends) => {
+    const w = (u1 - u0) / n;
+    for (let i = 0; i < n; i++) { // the tops: separate slabs, front edge rounded, falling 6 mm to the front so that rain runs off
+      const f = off + W, y = H - .006, a = [[off, H - S], [f - B * .5, H - S], [f, H - S + B * .5], [f, y - B], [f - B * .3, y - B * .3], [f - B, y], [off, H]];
+      push(top, a, u0 + i * w + J / 2, u0 + (i + 1) * w - J / 2, (d, v, u) => at(u, v, d));
+    }
+    for (let i = 0; i <= n; i++) { // the legs: one under each joint, spreading at the top, so the openings have round corners
+      const first = i === 0, last = i === n, lw = first ? ends[0] : last ? ends[1] : L, a = first ? u0 : last ? u1 - lw : u0 + i * w - L / 2, b = a + lw, g = H - S, l = [], r = [];
+      for (let k = 0; k <= 6; k++) { const q = Math.PI / 2 * k / 6, s = R * (1 - Math.cos(q)), v = g - R + R * Math.sin(q); if (!first) l.push([a - s, v]); if (!last) r.push([b + s, v]); }
+      const from = first && ends[2] || last && ends[2] ? off : off + K, rows = [[a, b, 0], ...Array.from({ length: 7 }, (_, k) => [first ? a : l[k][0], last ? b : r[k][0], l[k] ? l[k][1] : r[k][1]])];
+      for (let k = 0; k + 1 < rows.length; k++) { const [p, q, v] = rows[k], [s, t, w] = rows[k + 1]; push(low, [[p, v], [q, v], [t, w], [s, w]], from, off + W - I, at); }
+    }
+  };
+  for (const c of Object.values(boxes)) {
+    const west = c.x < 0, o = off + W, G = T.gravel;
+    const X = d => west ? c.x - d : c.x1 + d, z0 = c.z - o, z1 = c.z1 + o;
+    run(z0, z1, T.long, (u, v, d) => [X(d), v, u], [L, L, 1]); // the long side takes both corners, which stand on full legs
+    // the two short sides stop at the steps of the red floor
+    const e0 = west ? c.x - off + J : c.x + T.steps_gap, e1 = west ? c.x1 - T.steps_gap : c.x1 + off - J, legs = west ? [T.leg_corner, L, 0] : [L, T.leg_corner, 0];
+    run(e0, e1, T.short, (u, v, d) => [u, v, c.z1 + d], legs);
+    run(e0, e1, T.short, (u, v, d) => [u, v, c.z - d], legs);
+    // gravel below the seat and out past the edge of the roof
+    const g = 'matt:' + G.tint, h = G.top, xo = X(G.reach), xi = X(-.3), xs = west ? c.x1 - .02 : c.x + .02;
+    box(g, [Math.min(xo, xi), 0, c.z - G.reach_ends], [Math.max(xo, xi), h, c.z1 + G.reach_ends]);
+    for (const [a, b] of [[c.z - G.reach_ends, c.z + .3], [c.z1 - .3, c.z1 + G.reach_ends]]) box(g, [Math.min(xs, xi), 0, a], [Math.max(xs, xi), h, b]);
+  }
+  // cats: round shapes, for scale
+  for (const k of T.cats || []) {
+    const q = k.r * Math.PI / 180, C = Math.cos(q), N = Math.sin(q), m = 'matt:' + k.tint, w = 'matt:' + (k.tint2 || k.tint);
+    const ball = (m, x, y, z, a, b, c) => { const P = (i, j) => { const t = Math.PI * i / 10, f = 2 * Math.PI * j / 18, X = x + a * Math.sin(t) * Math.cos(f), Z = z + c * Math.sin(t) * Math.sin(f); return [k.p[0] + X * C + Z * N, k.p[1] + y + b * Math.cos(t), k.p[2] - X * N + Z * C]; }; for (let i = 0; i < 10; i++) for (let j = 0; j < 18; j++) buf(m).pos.push(...P(i, j), ...P(i, j + 1), ...P(i + 1, j + 1), ...P(i, j), ...P(i + 1, j + 1), ...P(i + 1, j)); };
+    if (k.pose === 'walk') { ball(m, 0, .19, 0, .07, .075, .17); ball(m, 0, .25, .2, .055, .052, .055); ball(w, 0, .235, .245, .028, .024, .022); for (const x of [-.04, .04]) { for (const z of [-.12, .11]) ball(w, x, .08, z + x * .6, .018, .09, .022); ball(m, x * .85, .3, .195, .016, .028, .012); } for (let i = 0; i < 16; i++) ball(m, 0, .21 + i * .013, -.155 - .045 * Math.sin(i * .28) - i * .003, .014, .017, .015); }
+    else { ball(m, 0, .075, 0, .1, .078, .17); ball(m, .035, .1, .16, .055, .05, .055); ball(w, .04, .088, .205, .027, .023, .02); for (const x of [-.03, .03]) ball(m, .035 + x, .15, .155, .016, .026, .012); for (let i = 0; i < 16; i++) ball(m, .1 + .045 * Math.sin(i * .2), .02, -.13 + i * .015, .016, .016, .018); }
+  }
+}
+
 function build(D, paint_) {
   const parts = {}, labels = [], ends = [], hinges = [], arms = []; let sash = null;
   const P = D.palette, trim = P.trim || '#2b2d2e', T = P.item_tints || {};
@@ -151,6 +202,8 @@ function build(D, paint_) {
     for (let i = 1; i < n; i++) { const u = a + (b - a) * i / n; slab(F, f, u - .025, u + .025, s, h, .02, .09); }
     slab('glass', f, a + t, b - t, s + .03, h - t, .055, .065);
   }
+
+  thinna(D.thinna, boxes, buf, box);
 
   // inside walls
   for (const p of D.partitions || []) {
